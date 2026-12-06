@@ -41,7 +41,7 @@ page.on("requestfailed", (req) => {
 });
 
 async function openTab(tab) {
-  await page.locator(`.sidebar [data-tab='${tab}']`).click();
+  await page.locator(`.index-nav [data-tab='${tab}']`).click();
 }
 
 async function switchBanner(banner) {
@@ -234,10 +234,19 @@ try {
   assert.equal(await page.locator("#syncModal").evaluate((el) => el.classList.contains("hidden")), true);
   assert.equal(await page.evaluate(() => document.activeElement?.id), "btnSync");
 
-  // News panel renders items and AI briefing.
+  // The fixed plan page stays visible while the desk swaps views.
+  await openTab("stats");
+  assert.equal(await page.locator("#planPage").isVisible(), true, "Plan page must stay visible beside the desk");
+  assert.equal(await page.locator("#staticPlanGrid").isVisible(), true, "Static plan must stay visible on desktop");
+
+  // News opens as a wire sheet over the desk, not as another panel.
   await openTab("news");
+  assert.equal(await page.locator("#newsSheet").isVisible(), true, "Expected the news sheet to open");
+  assert.equal(await page.locator("#newsScrim").isVisible(), true, "Expected the news scrim");
   assert.ok((await page.locator("#newsList .news-item").count()) >= 1, "Expected rendered news items");
   assert.equal(await page.locator("#newsBrief").isHidden(), false, "Expected seeded AI news briefing");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#newsSheet").isHidden(), true, "Escape must close the news sheet");
 
   // Clean reset at end + responsive overflow check across 320px..1280px.
   page.once("dialog", (d) => d.accept());
@@ -247,6 +256,23 @@ try {
     await page.setViewportSize({ width, height });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false, `Horizontal overflow detected at ${width}px`);
+    if (width <= 980) {
+      assert.equal(await page.locator("#staticPlanGrid").isHidden(), true, `Plan should be collapsed at ${width}px`);
+      assert.equal(
+        await page.locator("#planPage").evaluate((el) => getComputedStyle(el).position),
+        "sticky",
+        `Plan summary should stay pinned at ${width}px`
+      );
+      await page.locator("#planToggle").click();
+      assert.equal(await page.locator("#staticPlanGrid").isVisible(), true, `Plan should expand at ${width}px`);
+      assert.equal(
+        await page.locator("#planPage").evaluate((el) => getComputedStyle(el).position),
+        "static",
+        `Expanded plan should scroll with the page at ${width}px`
+      );
+      await page.locator("#planToggle").click();
+      assert.equal(await page.locator("#staticPlanGrid").isHidden(), true, `Plan should collapse again at ${width}px`);
+    }
   }
 
   assert.deepEqual(pageErrors, [], `Uncaught page errors: ${pageErrors.join("; ")}`);

@@ -776,8 +776,8 @@ function updateAll(markDirty = true) {
   });
 
   document.getElementById("heroTitle").textContent = isOrig
-    ? "Original IVE Pull Calculator"
-    : "THE SQUAD (IVE) Pull Calculator";
+    ? "Original IVE"
+    : "THE SQUAD (IVE)";
   document.getElementById("heroSub").textContent = isOrig
     ? "PUBG PC • Returning IVE skins • Ends December 16, 2026 (8:00 AM Philippine Time)"
     : "PUBG PC • New IVE skins • Ends January 6, 2027 (8:00 AM Philippine Time)";
@@ -1102,7 +1102,7 @@ function updateAll(markDirty = true) {
   const gHint = `${fmt(res.gCoinToNextDraw)} G-Coin to a 250 G-Coin draw`;
   document.getElementById("nextBpText").textContent = `${bpHint} • ${gHint}`;
 
-  /* --- mini stats & sidebar wallet --- */
+  /* --- mini stats & strip wallet --- */
   document.getElementById("miniStats").textContent =
     `${isOrig ? "Original IVE" : "THE SQUAD"}: ${res.totalPulls} / 85 pulls • ${fmt(res.totalTokensAfterTrade)} tokens • ${fmt(res.gCoinRemaining)} G-Coin`;
   const sideBp = document.getElementById("sideBp");
@@ -1213,7 +1213,7 @@ function applyThePlan() {
 }
 
 /* ------------------------------------------------------------
-   Dashboard helpers
+   Now-view helpers
    ------------------------------------------------------------ */
 
 const DEADLINES = {
@@ -1786,32 +1786,55 @@ async function copyTextSafe(text, msg) {
 const TAB_PANELS = {
   overview: "panelOverview",
   stats: "panelStats",
-  events: "panelEvents",
-  news: "panelNews"
+  events: "panelEvents"
 };
 
-const TAB_LABELS = {
-  overview: "Dashboard",
-  stats: "My inventory",
-  events: "Free events",
-  news: "News"
-};
+let currentTab = "overview";
 
-function setTab(name) {
-  if (!TAB_PANELS[name]) name = "overview";
-  Object.entries(TAB_PANELS).forEach(([key, id]) => {
-    const panel = document.getElementById(id);
-    if (panel) panel.classList.toggle("is-active", key === name);
-  });
+function setIndexActive(name) {
   document.querySelectorAll("[data-tab]").forEach((btn) => {
     const on = btn.dataset.tab === name;
     btn.classList.toggle("is-active", on);
     if (on) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
   });
-  const page = document.getElementById("topbarPage");
-  if (page) page.textContent = TAB_LABELS[name] || "Dashboard";
-  if (name === "news") markNewsSeen();
+}
+
+function setTab(name) {
+  if (name === "news") {
+    openNewsSheet();
+    return;
+  }
+  if (!TAB_PANELS[name]) name = "overview";
+  currentTab = name;
+  Object.entries(TAB_PANELS).forEach(([key, id]) => {
+    const panel = document.getElementById(id);
+    if (panel) panel.classList.toggle("is-active", key === name);
+  });
+  setIndexActive(name);
+}
+
+function openNewsSheet() {
+  const sheet = document.getElementById("newsSheet");
+  const scrim = document.getElementById("newsScrim");
+  if (!sheet) return;
+  sheet.classList.remove("hidden");
+  if (scrim) scrim.classList.remove("hidden");
+  setIndexActive("news");
+  markNewsSeen();
+  document.body.classList.add("sheet-open");
+  sheet.focus({ preventScroll: true });
+}
+
+function closeNewsSheet() {
+  const sheet = document.getElementById("newsSheet");
+  const scrim = document.getElementById("newsScrim");
+  if (sheet) sheet.classList.add("hidden");
+  if (scrim) scrim.classList.add("hidden");
+  document.body.classList.remove("sheet-open");
+  setIndexActive(currentTab);
+  const target = document.querySelector(`[data-tab="${currentTab}"]`);
+  if (target) target.focus({ preventScroll: true });
 }
 
 function applyTheme(theme) {
@@ -2408,7 +2431,6 @@ async function fetchNewsSummary() {
    ------------------------------------------------------------ */
 
 document.getElementById("btnCopy").addEventListener("click", (e) => copyProgress(e.currentTarget));
-document.getElementById("btnCopySide").addEventListener("click", (e) => copyProgress(e.currentTarget));
 
 document.getElementById("closeCopyModal").addEventListener("click", closeCopyModal);
 document.getElementById("copyModal").addEventListener("click", (e) => {
@@ -2439,7 +2461,6 @@ function resetAll() {
 }
 
 document.getElementById("btnReset").addEventListener("click", resetAll);
-document.getElementById("btnResetSide").addEventListener("click", resetAll);
 
 document.querySelectorAll(".banner-btn").forEach((b) => {
   b.addEventListener("click", () => {
@@ -2587,7 +2608,26 @@ if (newsRefresh) {
   });
 }
 
-document.getElementById("main").addEventListener("click", (e) => {
+const btnCloseNews = document.getElementById("btnCloseNews");
+if (btnCloseNews) btnCloseNews.addEventListener("click", closeNewsSheet);
+
+const newsScrim = document.getElementById("newsScrim");
+if (newsScrim) newsScrim.addEventListener("click", closeNewsSheet);
+
+const planToggle = document.getElementById("planToggle");
+const planPage = document.getElementById("planPage");
+if (planToggle && planPage) {
+  planToggle.addEventListener("click", () => {
+    const open = planPage.classList.toggle("is-open");
+    planToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    planToggle.textContent = open ? "Close plan" : "Open plan";
+    if (window.matchMedia("(max-width: 980px)").matches) {
+      planPage.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+}
+
+document.getElementById("desk").addEventListener("click", (e) => {
   const actBtn = e.target.closest("[data-action]");
   if (actBtn && actBtn.dataset.action === "plan-recommended") {
     planRecommendedEvents();
@@ -2605,13 +2645,13 @@ document.getElementById("themeToggle").addEventListener("click", () => {
 });
 
 document.getElementById("btnSync").addEventListener("click", (e) => openSyncModal(e.currentTarget));
-document.getElementById("btnSyncSide").addEventListener("click", (e) => openSyncModal(e.currentTarget));
 document.getElementById("closeSyncModal").addEventListener("click", closeSyncModal);
 document.getElementById("syncModal").addEventListener("click", (e) => {
   if (e.target.id === "syncModal") closeSyncModal();
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
+  closeNewsSheet();
   closeSyncModal();
   closeCopyModal();
 });
@@ -2692,6 +2732,16 @@ function checkUrlHashSync() {
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+
+function syncStripHeight() {
+  const strip = document.querySelector(".top-strip");
+  if (!strip) return;
+  document.documentElement.style.setProperty("--strip-h", `${strip.offsetHeight}px`);
+}
+
+syncStripHeight();
+window.addEventListener("resize", syncStripHeight);
+window.addEventListener("load", syncStripHeight);
 
 checkUrlHashSync();
 buildControls();
