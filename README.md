@@ -42,6 +42,9 @@ private GitHub Gist.
   plan page pinned beside an ice-white working desk, a four-word index
   (`Now / Inventory / Events / News`), hard rules, square stamps, and an all-dark
   “Night Ops” theme. No sidebar, card stack, or bottom navigation.
+- **Readable type system** — Archivo for headings, Public Sans for body and UI,
+  and IBM Plex Mono for ledger arithmetic only, with a 15px body base and no
+  mono text below 10px.
 - **PWA** — installable with an offline service worker.
 
 ### Stage Ledger layout
