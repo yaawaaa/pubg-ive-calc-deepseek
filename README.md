@@ -40,8 +40,11 @@ private GitHub Gist.
   or connect a private GitHub Gist for automatic cloud sync.
 - **Stage Ledger design** — a split-tone campaign worksheet: a permanent black
   plan page pinned beside an ice-white working desk, a four-word index
-  (`Now / Inventory / Events / News`), hard rules, square stamps, and an all-dark
-  “Night Ops” theme. No sidebar, card stack, or bottom navigation.
+  (`Now / Inventory / Events / News`), hard-edged plan rules and square stamps,
+  and soft 4px desk panels with restrained elevation. Reset uses an in-app
+  confirmation instead of a system dialog, and both the light and “Night Ops”
+  dark themes are designed rather than inverted. No sidebar, card stack, or
+  bottom navigation.
 - **Readable type system** — Archivo for headings, Public Sans for body and UI,
   and IBM Plex Mono for ledger arithmetic only, with a 15px body base and no
   mono text below 10px.
@@ -49,11 +52,16 @@ private GitHub Gist.
 
 ### Stage Ledger layout
 
+- **One scroll owner (desktop)** — the document is locked to the viewport, so the
+  page itself never scrolls. The fixed plan and the working desk each scroll
+  independently; the plan's scrollbar is hidden behind edge fades and a short
+  pink seam tab.
 - **Plan page (left, desktop)** — the fixed two-stage plan, totals, assumptions,
   and dated actions. It scrolls independently and never reacts to inputs.
-- **Desk (right, desktop)** — one swappable working surface with three views:
-  **Now** (scoreboard, milestone rail, banner comparison, details), **Inventory**
-  (what you own and plan to buy), and **Events** (grouped checklist).
+- **Desk (right, desktop)** — one swappable working surface, centered to a
+  readable measure, with three views: **Now** (scoreboard, milestone rail,
+  banner comparison, details), **Inventory** (what you own and plan to buy), and
+  **Events** (grouped checklist).
 - **News** — a full-height wire sheet over the desk, with filters, the AI
   briefing, and refresh controls.
 - **Mobile** — the plan collapses into a sticky two-line summary with an
@@ -79,8 +87,8 @@ private GitHub Gist.
 State is stored under the existing localStorage keys
 `pubg_the_squad_ive_calc_v13` and `pubg_ive_gist_cfg_v1`, so progress from the
 previous single-file version carries over. Theme preference uses
-`pubg_ive_theme_v1`; the last-read news timestamp uses
-`pubg_ive_news_seen_v1`.
+`pubg_ive_theme_v1` and is applied before first paint, so a saved dark theme
+never flashes light; the last-read news timestamp uses `pubg_ive_news_seen_v1`.
 
 ## News feed
 

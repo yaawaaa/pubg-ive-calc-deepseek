@@ -93,9 +93,13 @@ try {
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("#sumPulls").textContent(), "4");
 
-  // Reset confirmation returns both banners to 0 / 85.
-  page.once("dialog", (d) => d.accept());
+  // Reset opens the in-app confirmation, then returns both banners to 0 / 85.
   await page.locator("#btnReset").click();
+  assert.equal(await page.locator("#confirmResetModal").isVisible(), true, "Reset must use the in-app confirmation");
+  await page.locator("#cancelResetBtn").click();
+  assert.equal(await page.locator("#sumPulls").textContent(), "4", "Cancel must leave progress untouched");
+  await page.locator("#btnReset").click();
+  await page.locator("#confirmResetBtn").click();
   assert.equal(await page.locator("#sumPulls").textContent(), "0");
 
   // Pre-Dec 16 vs Dec 22 Reward 2 G-Coin split.
@@ -184,8 +188,8 @@ try {
   assert.equal(await page.locator("#staticPlanGrid").innerHTML(), planHtmlBefore, "Static plan must never change");
 
   // One-click Apply The Plan changes choices only — never owned inventory.
-  page.once("dialog", (d) => d.accept());
   await page.locator("#btnReset").click();
+  await page.locator("#confirmResetBtn").click();
   await openTab("stats");
   assert.equal(await page.locator("#num_invTickets").inputValue(), "0");
   await page.locator("#btnApplyPlan").click();
@@ -249,13 +253,33 @@ try {
   assert.equal(await page.locator("#newsSheet").isHidden(), true, "Escape must close the news sheet");
 
   // Clean reset at end + responsive overflow check across 320px..1280px.
-  page.once("dialog", (d) => d.accept());
   await page.locator("#btnReset").click();
+  await page.locator("#confirmResetBtn").click();
   await openTab("overview");
-  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800]]) {
+  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1120, 800], [1280, 800]]) {
     await page.setViewportSize({ width, height });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false, `Horizontal overflow detected at ${width}px`);
+    if (width <= 1120) {
+      const scoreCols = await page.locator(".scoreboard").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+      assert.equal(scoreCols, 2, `Scoreboard should use a 2x2 grid at ${width}px`);
+    }
+    if (width > 980) {
+      const shell = await page.evaluate(() => {
+        const desk = document.getElementById("desk");
+        const plan = document.querySelector(".plan-scroll");
+        return {
+          bodyOverflow: getComputedStyle(document.body).overflowY,
+          docScrolls: document.documentElement.scrollHeight > window.innerHeight + 1,
+          deskScrolls: desk.scrollHeight > desk.clientHeight + 1,
+          planScrolls: plan.scrollHeight > plan.clientHeight + 1
+        };
+      });
+      assert.equal(shell.bodyOverflow, "hidden", `Document must not scroll at ${width}px`);
+      assert.equal(shell.docScrolls, false, `Only the desk may scroll at ${width}px`);
+      assert.equal(shell.deskScrolls, true, `The desk must own vertical scrolling at ${width}px`);
+      assert.equal(shell.planScrolls, true, `The plan must scroll independently at ${width}px`);
+    }
     if (width <= 980) {
       assert.equal(await page.locator("#staticPlanGrid").isHidden(), true, `Plan should be collapsed at ${width}px`);
       assert.equal(

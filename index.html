@@ -6,10 +6,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="SUPPLY BAY" />
-  <meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="A stage ledger for every PUBG PC × IVE pull. Fixed plan, exact arithmetic, and a live inventory desk for Original IVE and THE SQUAD." />
-  <link rel="manifest" href="./manifest.webmanifest?v=21" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pubg_ive_theme_v1");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="./manifest.webmanifest?v=22" />
   <link rel="icon" type="image/png" sizes="32x32" href="./ive-favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./ive-icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./ive-touch-icon-180.png" />
@@ -17,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=50" />
+  <link rel="stylesheet" href="./styles.css?v=51" />
   <title>SUPPLY BAY — PUBG × IVE Stage Ledger</title>
 </head>
 <body>
@@ -219,6 +227,11 @@
               <strong class="mono" id="sumOpened">0</strong>
               <small id="sumOpenedSub">0 milestone bonus</small>
             </article>
+          </div>
+
+          <div id="deskStartHint" class="start-hint hidden">
+            <span><strong>Start with what you own.</strong> The plan stays fixed — enter your tickets, pulls, and G-Coin and the desk updates around them.</span>
+            <button type="button" class="btn btn-primary btn-sm" data-go="stats">Enter inventory</button>
           </div>
 
           <section class="rail-block" aria-label="Milestone progress">
@@ -733,10 +746,23 @@
     </div>
   </div>
 
+  <!-- ================= RESET CONFIRMATION ================= -->
+  <div id="confirmResetModal" class="modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmResetTitle" aria-describedby="confirmResetDesc" tabindex="-1">
+    <div class="modal-card confirm-card">
+      <p class="kicker kicker-pink">Destructive action</p>
+      <h2 id="confirmResetTitle">Reset everything?</h2>
+      <p class="confirm-copy" id="confirmResetDesc">This clears your inventory, wallets, Step-Up choices, and every event checklist back to zero. Your fixed plan and news history are not affected.</p>
+      <div class="confirm-actions">
+        <button id="cancelResetBtn" type="button" class="btn btn-ghost">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="btn btn-danger">Reset to defaults</button>
+      </div>
+    </div>
+  </div>
+
   <noscript>
     <div class="noscript">This planner needs JavaScript to calculate your pulls.</div>
   </noscript>
 
-  <script src="./app.js?v=50" defer></script>
+  <script src="./app.js?v=51" defer></script>
 </body>
 </html>

@@ -1073,6 +1073,18 @@ function updateAll(markDirty = true) {
     gStatus.className = "stat-sub text-ok";
   }
 
+  const startHint = document.getElementById("deskStartHint");
+  if (startHint) {
+    const fresh = state.currentBp === 0
+      && state.currentGCoin === 0
+      && state.limitedGCoin === 0
+      && b.invTickets === 0
+      && b.openedPulls === 0
+      && b.ownedTokens === 0
+      && b.bpBought === 0;
+    startHint.classList.toggle("hidden", !fresh);
+  }
+
   /* --- progress ring & rail --- */
   const pct = Math.min(100, Math.round((res.totalPulls / 85) * 100));
   const ringFill = document.getElementById("ringFill");
@@ -1814,6 +1826,15 @@ function setTab(name) {
   setIndexActive(name);
 }
 
+function scrollWorkspaceTop() {
+  if (window.matchMedia("(min-width: 981px)").matches) {
+    const desk = document.getElementById("desk");
+    if (desk) desk.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function openNewsSheet() {
   const sheet = document.getElementById("newsSheet");
   const scrim = document.getElementById("newsScrim");
@@ -1841,6 +1862,10 @@ function applyTheme(theme) {
   const next = theme === "light" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem(THEME_KEY, next); } catch {}
+  const themeColor = next === "light" ? "#eef1f4" : "#0f1116";
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute("content", themeColor);
+  });
   const btn = document.getElementById("themeToggle");
   if (btn) {
     btn.setAttribute("aria-label", next === "light" ? "Switch to dark theme" : "Switch to light theme");
@@ -1850,7 +1875,11 @@ function applyTheme(theme) {
 
 try {
   const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+  if (savedTheme === "light" || savedTheme === "dark") {
+    applyTheme(savedTheme);
+  } else {
+    applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  }
 } catch {}
 
 /* ------------------------------------------------------------
@@ -2451,16 +2480,38 @@ document.getElementById("modalCopyBtn").addEventListener("click", () => {
   showToast("Long-press the text box → Copy");
 });
 
+function openResetConfirm() {
+  const modal = document.getElementById("confirmResetModal");
+  if (!modal || !modal.classList.contains("hidden")) return;
+  lastModalTrigger = document.activeElement;
+  modal.classList.remove("hidden");
+  const cancel = document.getElementById("cancelResetBtn");
+  if (cancel) cancel.focus();
+}
+
+function closeResetConfirm() {
+  const modal = document.getElementById("confirmResetModal");
+  if (!modal || modal.classList.contains("hidden")) return;
+  modal.classList.add("hidden");
+  if (lastModalTrigger && typeof lastModalTrigger.focus === "function") lastModalTrigger.focus();
+  lastModalTrigger = null;
+}
+
 function resetAll() {
-  if (!confirm("Reset all entered inventory stats, wallets, Step-Up choices, and event checklists back to 0?")) return;
   state = structuredClone(DEFAULT_STATE);
   buildControls();
   renderTimeline();
   updateAll();
+  closeResetConfirm();
   showToast("Reset to verified defaults");
 }
 
-document.getElementById("btnReset").addEventListener("click", resetAll);
+document.getElementById("btnReset").addEventListener("click", openResetConfirm);
+document.getElementById("cancelResetBtn").addEventListener("click", closeResetConfirm);
+document.getElementById("confirmResetBtn").addEventListener("click", resetAll);
+document.getElementById("confirmResetModal").addEventListener("click", (e) => {
+  if (e.target.id === "confirmResetModal") closeResetConfirm();
+});
 
 document.querySelectorAll(".banner-btn").forEach((b) => {
   b.addEventListener("click", () => {
@@ -2585,7 +2636,7 @@ document.getElementById("customEventForm").addEventListener("submit", (e) => {
 document.querySelectorAll("[data-tab]").forEach((btn) => {
   btn.addEventListener("click", () => {
     setTab(btn.dataset.tab);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollWorkspaceTop();
   });
 });
 
@@ -2636,7 +2687,7 @@ document.getElementById("desk").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-go]");
   if (!btn) return;
   setTab(btn.dataset.go);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  scrollWorkspaceTop();
 });
 
 document.getElementById("themeToggle").addEventListener("click", () => {
@@ -2654,6 +2705,7 @@ document.addEventListener("keydown", (e) => {
   closeNewsSheet();
   closeSyncModal();
   closeCopyModal();
+  closeResetConfirm();
 });
 
 document.getElementById("btnGistConnect").addEventListener("click", async () => {
