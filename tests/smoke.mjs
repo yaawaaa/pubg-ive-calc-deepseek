@@ -13,6 +13,8 @@ new Script(workerJs, { filename: "sw.js" });
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ serviceWorkers: "block" });
 await context.addInitScript(() => {
+  // Freeze the campaign clock so expiry behaviour is deterministic.
+  window.__SUPPLY_BAY_NOW__ = new Date("2026-12-07T12:00:00+08:00").getTime();
   if (!sessionStorage.getItem("__smoke_initialized")) {
     localStorage.clear();
     sessionStorage.setItem("__smoke_initialized", "1");
@@ -54,13 +56,14 @@ try {
   assert.equal(await page.locator("#sumPulls").textContent(), "0");
   assert.equal(await page.locator(".track-rail").getAttribute("aria-valuenow"), "0");
 
-  // Theme toggle dark <-> light and persists on reload.
-  await page.locator("#themeToggle").click();
-  assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
-  await page.reload({ waitUntil: "networkidle" });
+  // Theme toggle light -> dark and persists on reload.
   assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
   await page.locator("#themeToggle").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await page.locator("#themeToggle").click();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
 
   // Keyboard arrow on Dashboard switches banner tabs cleanly; Original IVE shows banner-specific labels.
   await openTab("overview");
@@ -78,8 +81,10 @@ try {
     assert.equal((await page.locator(`#${id}`).textContent()).trim(), expected, `Mismatch for ${id}`);
   }
   assert.equal(await page.locator("#row_bpToPlan").isVisible(), true);
-  assert.equal(await page.locator("#origSharedHint").isVisible(), true);
+  assert.equal(await page.locator("#origSharedHint").count(), 0, "Duplicate Original IVE callout must be gone");
   assert.equal(await page.locator("#squadOnlyStatsWrap").isVisible(), false);
+  assert.equal(await page.locator('input[type="range"]').count(), 0, "Sliders must be replaced by numeric fields");
+  assert.equal(await page.locator("#btnApplyPlan").isVisible(), true);
 
   // Inventory numeric edit updates total pulls and persists across reload.
   await page.locator("#num_invTickets").fill("4");
@@ -93,9 +98,7 @@ try {
   await page.locator("#btnReset").click();
   assert.equal(await page.locator("#sumPulls").textContent(), "0");
 
-  // Test Pre-Dec 16 vs Dec 22 Reward 2 G-Coin split:
-  // Wallet permanent 2,000 + Golden Egg W1+W2 (800) + Add Drops (500) + Nov Reward 1 (1,000) = 4,300 Pre-Dec 16;
-  // Nov Reward 2 (2 unique items = 2,000 Dec 22 Bonus G-Coin) stays for THE SQUAD only.
+  // Pre-Dec 16 vs Dec 22 Reward 2 G-Coin split.
   await switchBanner("squad");
   await openTab("events");
   await page.locator("#todo_egg_0 [data-val='plan']").click();
@@ -105,8 +108,8 @@ try {
   await page.locator("#num_currentGCoin").fill("2000");
   await page.locator("#num_currentGCoin").dispatchEvent("input");
   await page.locator("[data-opt='novIveCargoComp'][data-val='plan']").click();
-  await page.locator("#rng_novIveUniqueItems").fill("2");
-  await page.locator("#rng_novIveUniqueItems").dispatchEvent("input");
+  await page.locator("#num_novIveUniqueItems").fill("2");
+  await page.locator("#num_novIveUniqueItems").dispatchEvent("input");
 
   // Original IVE Step 4 = Plan spends 3,750 -> leaves 550 for THE SQUAD (+ 2,000 Reward 2 = 2,550 in SQUAD).
   await switchBanner("orig");
@@ -135,17 +138,23 @@ try {
   assert.match(copySummary, /\[GOLDEN EGG WEB EVENT\]/);
   assert.doesNotMatch(copySummary, /\[ACTION PLAN CHECKLIST/);
 
-  // 4 focused tabs only (no Action plan tab); static plan ledger & Best Move Right Now never mutate on toggles.
+  // 4 focused tabs only; static plan ledger & Best Move Right Now never mutate on toggles.
   await openTab("overview");
   assert.equal(await page.locator("[data-tab='plan']").count(), 0);
-  assert.equal(await page.locator("#staticPlanGrid .advisor-box").count(), 2);
-  assert.match(await page.locator("#staticPlanGrid .advisor-ledger").first().textContent(), /1,050 G-Coin needed/);
-  assert.match(await page.locator("#staticPlanGrid .advisor-move").first().textContent(), /Best Move Right Now/);
+  assert.equal(await page.locator("#staticPlanGrid .plan-stage").count(), 2);
+  const planText = await page.locator("#staticPlanGrid").textContent();
+  assert.match(planText, /100 \+ 300 \+ 1,000 \+ 500 \+ 400 \+ 400 = 2,700/);
+  assert.match(planText, /3,750 − 2,700 = 1,050 G-Coin needed/);
+  assert.match(planText, /2,000 \+ 1,000 \+ 400 \+ 400 \+ 500 = 4,300/);
+  assert.match(planText, /Step 2 800 \+ Step 3 1,875 = 2,675 → 1,625 spare/);
+  assert.match(await page.locator("#staticPlanGrid .actions-block").first().textContent(), /Best Move Right Now/);
   const planHtmlBefore = await page.locator("#staticPlanGrid").innerHTML();
   assert.ok((await page.locator("#countdownGrid .countdown-card").count()) >= 1);
 
-  // Plan recommended on Free events leaves Optional events on To do, keeps static plan unchanged, and has no strikethrough even on Done.
+  // Plan recommended leaves Optional events on To do, keeps the static plan unchanged, no strikethrough.
   await openTab("events");
+  assert.equal(await page.locator("#lblFreeCount").textContent(), "20 recommended • 2 optional");
+  assert.equal(await page.locator(".todo-tier-mark").count(), 20, "Recommended rows use a quiet check mark, not 20 shouty badges");
   assert.equal(await page.locator("#btnPlanRecommended").isVisible(), true);
   await page.locator("#btnPlanRecommended").click();
   assert.equal(await page.evaluate(() => getTaskStatus("one_vault")), "plan");
@@ -157,9 +166,66 @@ try {
   const titleDecoDone = await page.locator("#todo_chk_0 .todo-title").evaluate((el) => getComputedStyle(el).textDecorationLine);
   assert.equal(titleDecoTodo.includes("line-through"), false, "Expected no strikethrough on Free events titles");
   assert.equal(titleDecoDone.includes("line-through"), false, "Expected no strikethrough on Done Free events titles");
+  assert.equal(await page.locator("#todo_chk_0").evaluate((el) => getComputedStyle(el).opacity), "1", "Done rows must stay full contrast");
   assert.equal(await page.locator("#todo_one_born .todo-tier-badge").textContent(), "Optional (2+ friends)");
+
+  // Skipped calendar days use muted styling, never a line-through.
+  await page.evaluate(() => {
+    state.goldenEggSkipDays["2026-12-07"] = true;
+    updateAll(false);
+  });
+  assert.equal(
+    await page.locator("#eggday_2026-12-07").evaluate((el) => getComputedStyle(el).textDecorationLine.includes("line-through")),
+    false,
+    "Expected no strikethrough on skipped Golden Egg days"
+  );
+
   await openTab("overview");
   assert.equal(await page.locator("#staticPlanGrid").innerHTML(), planHtmlBefore, "Static plan must never change");
+
+  // One-click Apply The Plan changes choices only — never owned inventory.
+  page.once("dialog", (d) => d.accept());
+  await page.locator("#btnReset").click();
+  await openTab("stats");
+  assert.equal(await page.locator("#num_invTickets").inputValue(), "0");
+  await page.locator("#btnApplyPlan").click();
+  const applied = await page.evaluate(() => ({
+    step2: state.squad.step2,
+    step3: state.squad.step3,
+    step4: state.orig.step4,
+    passPgc: state.passPgc,
+    nov: state.novIveCargoComp,
+    trade: state.squad.tradeMode,
+    draw: state.squad.gcoinDrawMode,
+    tickets: state.squad.invTickets,
+    gcoin: state.currentGCoin
+  }));
+  assert.equal(applied.step2, "plan");
+  assert.equal(applied.step3, "plan");
+  assert.equal(applied.step4, "plan");
+  assert.equal(applied.passPgc, "plan");
+  assert.equal(applied.nov, "plan");
+  assert.equal(applied.trade, "keep750");
+  assert.equal(applied.draw, "none");
+  assert.equal(applied.tickets, 0, "Apply The Plan must not touch owned tickets");
+  assert.equal(applied.gcoin, 0, "Apply The Plan must not touch owned G-Coin");
+
+  // Expired events are marked, disabled, and skipped by Plan recommended.
+  await page.evaluate(() => {
+    window.__SUPPLY_BAY_NOW__ = new Date("2026-12-20T12:00:00+08:00").getTime();
+    state = structuredClone(DEFAULT_STATE);
+    buildControls();
+    renderTimeline();
+    updateAll(false);
+  });
+  await openTab("events");
+  assert.equal(await page.locator("#todo_sup_0").evaluate((el) => el.classList.contains("is-expired")), true);
+  assert.equal((await page.locator("#todo_sup_0 .badge-err").textContent()).trim(), "Expired");
+  assert.equal(await page.locator("#todo_sup_0 [data-val='plan']").isDisabled(), true);
+  await page.locator("#btnPlanRecommended").click();
+  assert.equal(await page.evaluate(() => getTaskStatus("sup_0")), "todo");
+  assert.equal(await page.evaluate(() => getTaskStatus("egg_0")), "todo");
+  assert.equal(await page.evaluate(() => getTaskStatus("egg_2")), "plan", "Future events should still plan");
 
   // Dialog accessibility: Sync opens with focus on token input and Escape restores opener focus.
   await page.locator("#btnSync").click();

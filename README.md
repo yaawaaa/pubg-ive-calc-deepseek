@@ -14,12 +14,19 @@ private GitHub Gist.
 - **85-draw guarantee modeling** — milestone bonuses (15 → +1 ticket,
   55 → +2 tickets), 200-token ticket trades, the 50-ticket Store BP cap, and
   Step-Up packs are simulated together so the projection is realistic.
-- **Live deadline countdowns** and an auto-generated "next best moves" list.
-- **Action plan** — dated, Philippine-time checklist of every event and cutoff.
-- **My inventory** — wallet, per-banner inventory, Step-Up packs, passes, token
-  trades, custom bonuses, and direct G-Coin draws.
+- **The Plan** — a fixed, always-visible reference with exact arithmetic
+  (`100 + 300 + … = 2,700`), stage totals, dated actions, and a short
+  “Best Move Right Now” block. It never rewrites itself when inventory changes.
+- **Live deadline countdowns** — Original IVE, PGC pass, THE SQUAD ticket, and
+  token-crafting cutoffs in days at a glance.
+- **Recommended vs Optional** — Step-Up packs and free events are labelled, and
+  one click plans every recommended item without touching owned inventory.
+- **My inventory** — numeric steppers (no sliders) for wallet, per-banner
+  inventory, Step-Up packs, passes, token trades, custom bonuses, and direct
+  G-Coin draws.
 - **Free events** — Golden Egg exchange, RENEGADE, December check-ins, Weekly
-  Supply, and one-time missions with To do / Plan / Done states.
+  Supply, and one-time missions with To do / Plan / Done states, Recommended /
+  Optional filters, and automatic expiry marking.
 - **Live news feed** — the newest patch notes, notices, and dev letters from
   `pubg.com/en/news`, cached in `news.json` and refreshed every 30 minutes by a
   GitHub Actions job, with category filters and an unread badge.
@@ -30,8 +37,9 @@ private GitHub Gist.
 - **Golden Egg tracker** — 28-day calendar, projected eggs, and redemption cost.
 - **Progress sync** — copy a summary, export/import a share link or `IVE1:` code,
   or connect a private GitHub Gist for automatic cloud sync.
-- **Themes & responsive layout** — dark tactical/K-pop theme (default) with a
-  light theme toggle, desktop sidebar, and mobile bottom navigation.
+- **Field Manual design** — paper-light editorial default with a “Night Ops”
+  dark theme, a single IVE-pink accent, IBM Plex Mono numbers, desktop sidebar,
+  and mobile bottom navigation.
 - **PWA** — installable with an offline service worker.
 
 ## File structure
@@ -164,8 +172,9 @@ simplifications:
   tickets/tokens/BP/G-Coin in My Inventory.
 - **A Step-Up pack marked "Bought" is assumed to already be in your inventory**;
   plan packs you still intend to buy.
-- **Free event rewards are not auto-expired.** Set finished or missed events
-  back to To do so they no longer count.
+- **Free event rewards are not added until planned.** Set finished events to Done
+  and missed events back to To do. Events past their end date are labelled
+  Expired and can no longer be planned.
 - **Golden Egg weeks bundle the 400 G-Coin and 5,000 BP exchange items**
   (500 eggs per week). Optional sets cost 300 eggs each; chests/polymers 100 each.
 - **Christmas Dinner! is modeled at +500 G-Coin** (200 at 10 spins + 300 at 20).
