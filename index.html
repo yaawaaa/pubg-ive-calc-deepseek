@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IVE Calc" />
+  <meta name="theme-color" content="#06060a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="description" content="Plan every PUBG PC × IVE pull. Track tickets, BP, G-Coin, tokens, milestones and event rewards across Original IVE and THE SQUAD." />
+  <link rel="manifest" href="./manifest.webmanifest?v=18" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./ive-favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./ive-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./ive-touch-icon-180.png" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./ive-touch-icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=47" />
+  <title>SUPPLY BAY — PUBG × IVE Pull Planner</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+    <!-- ================= SIDEBAR (desktop) ================= -->
+    <aside class="sidebar">
+      <a class="brand" href="#main" aria-label="SUPPLY BAY home">
+        <span class="brand-mark" aria-hidden="true">IVE</span>
+        <span class="brand-copy">
+          <strong>SUPPLY BAY</strong>
+          <small>Pull planner</small>
+        </span>
+      </a>
+
+      <div class="side-event">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div>
+          <strong>PUBG&nbsp;×&nbsp;IVE</strong>
+          <small>PC collaboration tracker</small>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <button type="button" class="nav-btn is-active" data-tab="overview" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="stats">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7v6c0 5 4 7.5 9 8 5-.5 9-3 9-8V7l-9-4Z"/><path d="M9 12h6M12 9v6"/></svg>
+          <span>My inventory</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="events">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v4M16 3v4M4 10h16"/><path d="m9 15 2 2 4-4"/></svg>
+          <span>Free events</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="news">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H5z"/><path d="M16 8h3v11a2 2 0 0 1-2 2h-1"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>
+          <span>News</span>
+          <span class="nav-badge" id="newsBadgeSide" hidden></span>
+        </button>
+      </nav>
+
+      <div class="side-wallet">
+        <div class="side-wallet-head">
+          <span>Shared wallet</span>
+          <span class="pill pill-soft">Live</span>
+        </div>
+        <div class="side-wallet-row">
+          <span class="side-wallet-label">Battle points</span>
+          <strong class="mono" id="sideBp">0</strong>
+        </div>
+        <div class="side-wallet-row">
+          <span class="side-wallet-label">G-Coin</span>
+          <strong class="mono" id="sideGcoin">0</strong>
+        </div>
+        <div class="side-wallet-row">
+          <span class="side-wallet-label">Projected pulls</span>
+          <strong class="mono" id="sidePulls">0<span class="muted"> / 85</span></strong>
+        </div>
+      </div>
+
+      <div class="side-actions">
+        <button type="button" id="btnCopySide" class="btn btn-primary btn-block">Copy progress</button>
+        <div class="side-actions-row">
+          <button type="button" id="btnSyncSide" class="btn btn-ghost">Sync</button>
+          <button type="button" id="btnResetSide" class="btn btn-ghost">Reset</button>
+        </div>
+      </div>
+
+      <p class="side-foot">
+        Unofficial fan tool. Not affiliated with PUBG or IVE.
+      </p>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">IVE</span>
+          <span>SUPPLY BAY</span>
+        </div>
+        <div class="topbar-context">
+          <span class="topbar-page" id="topbarPage">Dashboard</span>
+          <span class="mini-stats" id="miniStats">THE SQUAD: 0 / 85 &bull; 0 Tokens</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" id="btnSync" class="icon-btn" aria-label="Sync progress" title="Sync across devices">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-5V2M4 17h5v5"/><path d="M6.5 18a8 8 0 0 1 12.2-9.4L20 10M4 14l1.3 1.4A8 8 0 0 0 17.5 6"/></svg>
+          </button>
+          <button type="button" id="btnCopy" class="icon-btn" aria-label="Copy progress summary" title="Copy summary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+          </button>
+          <button type="button" id="btnReset" class="icon-btn" aria-label="Reset calculator" title="Reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6h6"/><path d="M4.5 15a8 8 0 1 0 .6-7.6L3 9"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <!-- ============================================================ -->
+        <!-- PANEL: DASHBOARD                                              -->
+        <!-- ============================================================ -->
+        <section id="panelOverview" class="panel is-active" aria-labelledby="heroTitle">
+          <section class="hero">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live collaboration planner</p>
+              <h1 id="heroTitle">THE SQUAD (IVE) Pull Calculator</h1>
+              <p class="hero-sub" id="heroSub">PUBG PC &bull; New IVE skins &bull; Ends January 6, 2027 (8:00 AM Philippine Time)</p>
+
+              <div class="banner-switch" role="tablist" aria-label="Choose banner">
+                <button type="button" id="btnBannerOrig" data-banner="orig" class="banner-btn" role="tab" aria-selected="false">
+                  <span class="banner-kicker"><span class="banner-dot dot-orig" aria-hidden="true"></span>Original IVE</span>
+                  <span class="banner-name">Returning skins</span>
+                  <span class="banner-meta">Ends December 16 &bull; 8:00 AM Philippine Time</span>
+                </button>
+                <button type="button" id="btnBannerSquad" data-banner="squad" class="banner-btn is-active" role="tab" aria-selected="true">
+                  <span class="banner-kicker"><span class="banner-dot dot-squad" aria-hidden="true"></span>THE SQUAD</span>
+                  <span class="banner-name">An Yujin guarantee</span>
+                  <span class="banner-meta">Ends January 6, 2027 &bull; 8:00 AM Philippine Time</span>
+                </button>
+              </div>
+
+              <div class="hero-meta">
+                <div class="deadline-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Deadline</span>
+                  <strong id="heroCountdown">—</strong>
+                </div>
+                <div class="goal-pill" id="goalPill">
+                  <span id="gap85Text">Need 85 pulls for the guarantee</span>
+                  <span class="goal-sub mono" id="nextBpText">10,000 BP to next ticket</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ring-wrap">
+              <div class="ring-box">
+                <svg class="progress-ring" viewBox="0 0 200 200" role="img" aria-label="Projected pull progress toward 85">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff2f8e" />
+                      <stop offset="55%" stop-color="#b65cff" />
+                      <stop offset="100%" stop-color="#5b8cff" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="100" cy="100" r="86" pathLength="100" />
+                  <circle class="ring-value" id="ringFill" cx="100" cy="100" r="86" pathLength="100" />
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-num" id="sumPulls">0</span>
+                  <span class="ring-target">of 85 pulls</span>
+                  <span class="ring-pct" id="milestonePct">0 / 85</span>
+                </div>
+              </div>
+              <p class="ring-caption" id="sumMilestones">0 opened &bull; +0 planned</p>
+              <p class="ring-legend">85 draws guarantees the featured member set</p>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="Key totals">
+            <article class="stat">
+              <span class="stat-icon icon-pink" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-6Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span>
+              <div class="stat-body">
+                <span class="stat-label">Tickets to open</span>
+                <strong class="stat-value" id="sumTickets">0</strong>
+                <span class="stat-sub" id="sumBpTickets">0/50 Store limit</span>
+              </div>
+            </article>
+            <article class="stat">
+              <span class="stat-icon icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div class="stat-body">
+                <span class="stat-label">Projected tokens</span>
+                <strong class="stat-value" id="sumTokens">0</strong>
+                <span class="stat-sub" id="sumTokenGoal">750 to Emote</span>
+              </div>
+            </article>
+            <article class="stat">
+              <span class="stat-icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h5M9.5 12h5M12 9.5V16"/></svg></span>
+              <div class="stat-body">
+                <span class="stat-label">G-Coin left</span>
+                <strong class="stat-value" id="sumGCoin">0</strong>
+                <span class="stat-sub" id="sumGCoinStatus">Covered</span>
+              </div>
+            </article>
+            <article class="stat">
+              <span class="stat-icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+              <div class="stat-body">
+                <span class="stat-label">Already opened</span>
+                <strong class="stat-value" id="sumOpened">0</strong>
+                <span class="stat-sub" id="sumOpenedSub">0 milestone bonus</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="card milestone-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="milestoneBarTitle">THE SQUAD milestones</h2>
+                <p class="card-desc">Supply Bay rewards unlock on the way to the 85-draw guarantee.</p>
+              </div>
+              <span class="pill pill-soft">85 = Guarantee</span>
+            </div>
+            <div class="milestone-track">
+              <div class="track-rail" role="progressbar" aria-label="Projected pull progress toward 85" aria-valuemin="0" aria-valuemax="85" aria-valuenow="0"><div class="track-fill" id="milestoneFill"></div></div>
+              <div class="track-marks">
+                <div class="mark" id="m15"><span class="mark-dot"></span><strong>15</strong><small>+1 ticket</small></div>
+                <div class="mark" id="m30"><span class="mark-dot"></span><strong>30</strong><small>10k credits</small></div>
+                <div class="mark" id="m55"><span class="mark-dot"></span><strong>55</strong><small>+2 tickets</small></div>
+                <div class="mark" id="m85"><span class="mark-dot"></span><strong>85</strong><small>An Yujin</small></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card advisor-card" id="advisorCard">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">The plan</h2>
+                <p class="card-desc">1,050 G-Coin before December 14 PUBG Fantasy rewards — fixed plan, does not change when toggling checkboxes.</p>
+              </div>
+              <span class="pill pill-soft">Fixed guide</span>
+            </div>
+            <div id="staticPlanGrid" class="advisor-grid">
+              <div class="advisor-box">
+                <div class="advisor-box-head">
+                  <span class="advisor-title"><span class="banner-dot dot-orig"></span>Stage 1: Original IVE (December 16)</span>
+                  <span class="pill text-warn">1,050 needed</span>
+                </div>
+                <div class="advisor-ledger">
+                  <div class="advisor-ledger-row">100 (in wallet now — PGC Free Track)</div>
+                  <div class="advisor-ledger-row">+ 300 (PGC $3.99 Premium Track)</div>
+                  <div class="advisor-ledger-row">+ 1,000 (November Reward 1 — December 9)</div>
+                  <div class="advisor-ledger-row">+ 500 (Additional Drops — December 9–16)</div>
+                  <div class="advisor-ledger-row">+ 400 (Golden Egg Week 1 — before December 10, 9:59 AM)</div>
+                  <div class="advisor-ledger-row">+ 400 (Golden Egg Week 2 — December 10, 10:00 AM)</div>
+                  <div class="advisor-ledger-total text-warn">= 2,700 G-Coin total → 3,750 − 2,700 = 1,050 G-Coin needed</div>
+                </div>
+                <div class="advisor-move">
+                  <div class="advisor-move-title">Best Move Right Now</div>
+                  <p class="advisor-move-intro">Wait until <strong>December 14 (after 10:00 AM Philippine Time)</strong> to claim your <strong>PUBG Fantasy: PGC 2026</strong> rewards first (remember to lock Finals rosters on <strong>December 11–13</strong>):</p>
+                  <ul class="advisor-list">
+                    <li>Every <strong>100–300 G-Coin</strong> from Fantasy drops that <span class="mono">1,050</span> gap down to <span class="mono">750–950 G-Coin</span> before the <strong>December 16 (8:00 AM)</strong> Step 4 cutoff.</li>
+                    <li>Then once you buy the <strong>$3.99 PGC 2026 Pass</strong> and claim the <strong>+300 G-Coin &amp; BP</strong>, update your Account Wallet and switch PGC Pass from <strong>Plan</strong> to <strong>Done</strong> in the tracker so nothing is double-counted.</li>
+                    <li>Open all Original IVE tickets and spend Selection Tickets before <strong>December 16 (8:00 AM)</strong> so a new unique skin raises December 22 Reward 2 from <span class="mono">2,000</span> to <span class="mono">3,000 Bonus G-Coin</span>.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="advisor-box">
+                <div class="advisor-box-head">
+                  <span class="advisor-title"><span class="banner-dot dot-squad"></span>Stage 2: THE SQUAD (January 6)</span>
+                  <span class="pill text-ok">Step 2 + 3 covered</span>
+                </div>
+                <div class="advisor-ledger">
+                  <div class="advisor-ledger-row">2,000 (November Reward 2 — December 22, 2 items)</div>
+                  <div class="advisor-ledger-row">+ 1,000 (new unique skin unlocked before December 16)</div>
+                  <div class="advisor-ledger-row">+ 400 (Golden Egg Week 3 — claim December 22–23)</div>
+                  <div class="advisor-ledger-row">+ 400 (Golden Egg Week 4 — December 24–31)</div>
+                  <div class="advisor-ledger-row">+ 500 (Christmas Dinner! 20 Spins — December 24–31)</div>
+                  <div class="advisor-ledger-total text-ok">= 4,300 G-Coin total → covers 2,675 (Step 2 + Step 3)</div>
+                </div>
+                <div class="advisor-move">
+                  <div class="advisor-move-title">Best Move for An Yujin (85 / 85)</div>
+                  <ul class="advisor-list">
+                    <li><strong>Free Tickets:</strong> Claim RENEGADE Weeks 1–3 (<strong>+6</strong>), December Check-in 2 (<strong>+2</strong>), and November Reward 1 (<strong>+10</strong>).</li>
+                    <li><strong>Free BP:</strong> Claim Weekly Supply ×5 (<strong>+115,000</strong>), Weapon Vault 10 Rookie skins (<strong>+30,000</strong>), Demolition Veteran (<strong>+5,000</strong>), Check-ins 1–4 (<strong>+10,000</strong>), and Golden Egg BP (<strong>+20,000</strong>).</li>
+                    <li><strong>Optional (skip if busy):</strong> Born to SurvIVE (+1 ticket, needs 2+ friends) and Weekend Heatwave (+300 G-Coin, December 25, 7:00 PM–1:00 AM only).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="two-col">
+            <section class="card">
+              <div class="card-head">
+                <h2 class="card-title">Banner comparison</h2>
+                <span class="pill" id="lblDualTicketsBadge">0 Done &bull; 0 Plan</span>
+              </div>
+              <div id="dualTicketSummary" class="compare-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2 class="card-title">Next moves</h2>
+                <span class="pill pill-soft">Quick jumps</span>
+              </div>
+              <div id="nextActions" class="action-list"></div>
+            </section>
+          </div>
+
+          <section class="card news-preview-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Latest from PUBG</h2>
+                <p class="card-desc" id="dashNewsMeta">Official news, patch notes and events</p>
+              </div>
+              <button type="button" id="dashNewsViewAll" class="btn btn-ghost btn-sm" data-go="news">View all</button>
+            </div>
+            <button type="button" class="ai-brief-mini" id="dashNewsBrief" data-go="news" hidden>
+              <span class="ai-brief-mini-tag">AI</span>
+              <span class="ai-brief-mini-text" id="dashNewsBriefText"></span>
+            </button>
+            <div id="dashNewsList" class="news-mini-list" aria-live="polite"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Details &amp; deadlines</h2>
+                <p class="card-desc">Open only if you want the exact math, G-Coin claim dates, or countdowns.</p>
+              </div>
+            </div>
+            <details class="disclosure">
+              <summary>
+                <span>
+                  <strong>Pull breakdown &amp; BP target</strong>
+                  <small id="lblBpGapSummary">0 BP needed</small>
+                </span>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="stack">
+                <div id="breakdownGrid" class="breakdown-grid"></div>
+                <div id="bpGrindGuide" class="prose"></div>
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>
+                <span>
+                  <strong>G-Coin claim windows</strong>
+                  <small id="gcoinWindowNote">Check exact claim dates</small>
+                </span>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div id="gcoinExpiryPlan" class="prose"></div>
+            </details>
+            <details class="disclosure">
+              <summary>
+                <span>
+                  <strong>Key cutoffs &amp; countdowns</strong>
+                  <small>Original IVE (Dec 16) • THE SQUAD (Jan 6)</small>
+                </span>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div id="countdownGrid" class="countdown-grid"></div>
+            </details>
+          </section>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- PANEL: INVENTORY / MY STATS                                   -->
+        <!-- ============================================================ -->
+        <section id="panelStats" class="panel" aria-labelledby="statsHeading">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Your account</p>
+              <h1 id="statsHeading" class="page-title">My inventory</h1>
+              <p class="page-sub">Enter what you own right now. Everything is saved on this device.</p>
+            </div>
+            <span class="pill pill-soft">Shared wallet</span>
+          </div>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Shared wallet</h2>
+                <p class="card-desc">BP and G-Coin are shared by both banners.</p>
+              </div>
+            </div>
+            <div id="walletControls" class="controls"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="statsSectionTitle">THE SQUAD inventory</h2>
+                <p class="card-desc" id="statsSectionHint">Tickets, pulls and tokens for this banner.</p>
+              </div>
+            </div>
+            <div id="progressControls" class="controls"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Step-up packs &amp; direct draws</h2>
+                <p class="card-desc">Plan the packs you still need. Mark a pack Bought only after adding its tickets and tokens to My Inventory.</p>
+              </div>
+              <span class="pill" id="lblGCoinDraws">+0 pulls</span>
+            </div>
+            <div id="origPoolBannerNote" class="callout hidden"></div>
+            <div id="stepUpGrid" class="step-grid"></div>
+
+            <div class="subcard">
+              <div class="subcard-head">
+                <div>
+                  <h3>G-Coin single draws</h3>
+                  <p>250 G-Coin each. Decide how much of the leftover wallet to spend.</p>
+                </div>
+              </div>
+              <div id="gcoinTrackerInfo" class="hint"></div>
+              <div class="seg gmode-group" role="group" aria-label="G-Coin draw mode">
+                <button data-gmode="none" type="button" class="gmode-btn">Save G-Coin</button>
+                <button data-gmode="custom" type="button" class="gmode-btn">Custom</button>
+                <button data-gmode="max" type="button" class="gmode-btn">Use maximum</button>
+              </div>
+              <div id="customGCoinDrawWrap" class="hidden"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Passes &amp; November IVE</h2>
+                <p class="card-desc">Plan unclaimed rewards, or mark them done if already claimed.</p>
+              </div>
+            </div>
+            <div id="origSharedHint" class="callout hidden">
+              <strong>Passes and rewards are shared</strong>
+              Pre-December 16 passes and rewards (<b>PGC 2026 Pass</b> +400 G-Coin,
+              <b>November Reward 1</b> +1,000 Bonus G-Coin on Dec 9, <b>Golden Egg Weeks 1–2</b>,
+              <b>Additional Drops</b> +500 G-Coin) can be planned in
+              <b>THE SQUAD</b> to fund Original IVE Step 4 (<b>Reward 2</b> pays starting Dec 22 for THE SQUAD).
+            </div>
+            <div id="squadOnlyStatsWrap" class="stack">
+              <div class="bonus-card">
+                <div class="bonus-top">
+                  <div>
+                    <h3>Event Pass: PGC 2026</h3>
+                    <p>$3.99 USD &bull; Ends December 16</p>
+                  </div>
+                  <strong class="bonus-value">+78,500 BP <span class="muted">+ 400 G-Coin</span></strong>
+                </div>
+                <div class="seg" role="group" aria-label="PGC pass status">
+                  <button data-opt="passPgc" data-val="none" type="button" class="opt-btn">Skip</button>
+                  <button data-opt="passPgc" data-val="plan" type="button" class="opt-btn">Plan</button>
+                  <button data-opt="passPgc" data-val="done" type="button" class="opt-btn">Done</button>
+                </div>
+              </div>
+              <div class="bonus-card">
+                <div class="bonus-top">
+                  <div>
+                    <h3>Survivor Pass: Festive Fiasco</h3>
+                    <p>$4.99 USD &bull; Ends December 30</p>
+                  </div>
+                  <strong class="bonus-value">+44,000 BP <span class="muted">+ 500 G-Coin</span></strong>
+                </div>
+                <div class="seg" role="group" aria-label="Festive pass status">
+                  <button data-opt="passFestive" data-val="none" type="button" class="opt-btn">Skip</button>
+                  <button data-opt="passFestive" data-val="plan" type="button" class="opt-btn">Plan</button>
+                  <button data-opt="passFestive" data-val="done" type="button" class="opt-btn">Done</button>
+                </div>
+              </div>
+              <div class="bonus-card">
+                <div class="bonus-top">
+                  <div>
+                    <h3>November IVE pull reward (Reward 1)</h3>
+                    <p>Purchased before December 2 &bull; 5-year Bonus G-Coin starts December 9</p>
+                  </div>
+                  <strong class="bonus-value">+10 tickets <span class="muted">+ 1,000 Bonus G-Coin</span></strong>
+                </div>
+                <div class="seg" role="group" aria-label="November IVE reward status">
+                  <button data-opt="novIveCargoComp" data-val="none" type="button" class="opt-btn">Skip</button>
+                  <button data-opt="novIveCargoComp" data-val="plan" type="button" class="opt-btn">Plan</button>
+                  <button data-opt="novIveCargoComp" data-val="done" type="button" class="opt-btn">Done</button>
+                </div>
+              </div>
+              <div id="eventSliders" class="controls"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Token trades</h2>
+                <p class="card-desc">Trade 200 tokens for a ticket and get 15 tokens back.</p>
+              </div>
+              <span class="pill" id="lblTokenTrades">+0 pulls</span>
+            </div>
+            <div id="tokenTradeWrap">
+              <div class="seg" role="group" aria-label="Token trade mode">
+                <button data-trade="none" type="button" class="trade-btn">Keep tokens</button>
+                <button data-trade="keep750" type="button" class="trade-btn">Save 750 for emote</button>
+                <button data-trade="all" type="button" class="trade-btn">Trade all</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Custom adjustments</h2>
+                <p class="card-desc">Add anything the calculator cannot infer on its own.</p>
+              </div>
+            </div>
+            <div class="inp-grid-3">
+              <label class="field">
+                <span>Extra tickets</span>
+                <input id="inpExtraTickets" type="number" min="0" max="200" value="0" class="mono" />
+              </label>
+              <label class="field">
+                <span>Extra BP</span>
+                <input id="inpExtraBp" type="number" min="0" step="1000" value="0" class="mono" />
+              </label>
+              <label class="field">
+                <span>Extra G-Coin</span>
+                <input id="inpExtraGCoin" type="number" min="0" step="50" value="0" class="mono" />
+              </label>
+            </div>
+
+            <form id="customEventForm" class="custom-form">
+              <h3>Add a named event</h3>
+              <div class="inp-grid-2">
+                <input id="ceName" type="text" placeholder="Event name (e.g. Fantasy Top 10%)" class="col-span-2" />
+                <input id="ceTickets" type="number" min="0" placeholder="Tickets" class="mono" />
+                <input id="ceBp" type="number" min="0" step="1000" placeholder="BP" class="mono" />
+                <input id="ceGCoin" type="number" min="0" step="50" placeholder="G-Coin" class="mono" />
+                <button type="submit" class="btn btn-primary">Add event</button>
+              </div>
+            </form>
+            <div id="customChips" class="chips"></div>
+          </section>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- PANEL: EVENTS                                                 -->
+        <!-- ============================================================ -->
+        <section id="panelEvents" class="panel" aria-labelledby="eventsHeading">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Free rewards</p>
+              <h1 id="eventsHeading" class="page-title">Free events</h1>
+              <p class="page-sub">Set each reward to <strong>Plan</strong> to count it, or <strong>Done</strong> if it is already in your inventory.</p>
+            </div>
+            <span class="pill pill-soft">December 3 – December 30</span>
+          </div>
+
+          <section id="origEventsNotice" class="callout hidden">
+            <strong>Original IVE uses separate stats</strong>
+            <p>Original IVE has its own inventory, opened pulls, tokens and Step-Up Packs, while sharing your account BP and G-Coin wallet. Free December event tickets apply only to THE SQUAD.</p>
+            <button id="btnGoSquadEvents" type="button" class="btn btn-primary btn-sm">Switch to THE SQUAD events</button>
+          </section>
+
+          <div id="squadEventsWrap" class="stack">
+            <section class="card event-toolbar">
+              <div>
+                <h2 class="card-title">Free events checklist</h2>
+                <p class="card-desc">Solo &amp; guaranteed rewards are tagged <strong>Recommended</strong>. Group or tight timed windows are <strong>Optional</strong>.</p>
+              </div>
+              <div class="btn-row">
+                <button id="btnPlanRecommended" type="button" class="btn btn-primary btn-sm">Plan recommended</button>
+                <button id="btnPlanAllTodo" type="button" class="btn btn-ghost btn-sm">Plan all</button>
+                <button id="btnClearPlanned" type="button" class="btn btn-ghost btn-sm">Clear planned</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Golden Egg exchange</h2>
+                  <p class="card-desc">Resets Thursday 10:00 AM Philippine Time</p>
+                </div>
+                <div class="card-head-side">
+                  <span class="pill" id="lblGoldenEgg"></span>
+                  <a href="https://pubg.com/en/events/2026goldenegg" target="_blank" rel="noopener noreferrer" class="link-chip">Official page ↗</a>
+                </div>
+              </div>
+              <div id="goldenEggGrid" class="todo-list"></div>
+
+              <details class="disclosure">
+                <summary>
+                  <span>
+                    <strong>Golden Egg tracker &amp; 28-day calendar</strong>
+                    <small id="lblEggBalanceSummary">0 Golden Eggs</small>
+                  </span>
+                  <span class="chev" aria-hidden="true"></span>
+                </summary>
+                <div class="stack">
+                  <div id="eggBalanceControl" class="controls"></div>
+                  <label class="check-row">
+                    <div>
+                      <strong>Include today's remaining check-in and play missions</strong>
+                      <span id="lblEggTodayHint">Uncheck if you already claimed today's Golden Eggs into your balance</span>
+                    </div>
+                    <input id="chkEggIncludeToday" type="checkbox" />
+                  </label>
+
+                  <div class="subcard">
+                    <div class="subcard-head">
+                      <div>
+                        <h3>Daily Erangel play mission</h3>
+                        <p>Eggs earned per active day.</p>
+                      </div>
+                    </div>
+                    <div class="seg eggplay-group" role="group" aria-label="Daily Erangel play tier">
+                      <button data-eggplay="0" type="button" class="eggplay-btn">0 matches <span>+0/day</span></button>
+                      <button data-eggplay="100" type="button" class="eggplay-btn">1 match <span>+100/day</span></button>
+                      <button data-eggplay="200" type="button" class="eggplay-btn">3 matches <span>+200/day</span></button>
+                      <button data-eggplay="400" type="button" class="eggplay-btn">5 matches <span>+400/day</span></button>
+                    </div>
+                  </div>
+
+                  <div class="subcard">
+                    <div class="subcard-head">
+                      <div>
+                        <h3>28-day check-in calendar</h3>
+                        <p>Tap a day to skip it. Active days are highlighted.</p>
+                      </div>
+                      <span class="pill" id="lblEggDaysActive">0 active days</span>
+                    </div>
+                    <div id="eggCalendarGrid" class="egg-calendar"></div>
+                  </div>
+
+                  <div class="subcard">
+                    <div class="subcard-head">
+                      <div>
+                        <h3>Extra exchange rewards</h3>
+                        <p>Optional purchases that compete for your Golden Eggs.</p>
+                      </div>
+                    </div>
+                    <div id="eggExtraControls" class="controls"></div>
+                    <div id="eggSetGrid" class="week-grid"></div>
+                  </div>
+
+                  <div id="eggTrackerStatus" class="status-box"></div>
+                </div>
+              </details>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">RENEGADE missions</h2>
+                  <p class="card-desc">Weekly missions for THE SQUAD tickets.</p>
+                </div>
+                <span class="pill" id="lblRenegade"></span>
+              </div>
+              <div id="renegadeGrid" class="todo-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">December check-ins</h2>
+                  <p class="card-desc">Tickets and BP from four weekly check-ins.</p>
+                </div>
+                <span class="pill" id="lblCheckins"></span>
+              </div>
+              <div id="checkinGrid" class="todo-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Weekly Supply resets</h2>
+                  <p class="card-desc">Reset every Wednesday at 10:00 AM Philippine Time.</p>
+                </div>
+                <span class="pill" id="lblSupply"></span>
+              </div>
+              <div id="supplyGrid" class="todo-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">One-time &amp; special missions</h2>
+                  <p class="card-desc">Limited windows that only pay out once.</p>
+                </div>
+              </div>
+              <div id="oneTimeGrid" class="todo-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- PANEL: NEWS                                                   -->
+        <!-- ============================================================ -->
+        <section id="panelNews" class="panel" aria-labelledby="newsHeading">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Live feed</p>
+              <h1 id="newsHeading" class="page-title">News</h1>
+              <p class="page-sub">Patch notes, notices and event announcements from the official PUBG: BATTLEGROUNDS newsroom.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://pubg.com/en/news" target="_blank" rel="noopener noreferrer">Open pubg.com</a>
+          </div>
+
+          <section class="card news-toolbar">
+            <div id="newsFilters" class="news-filters" role="group" aria-label="Filter headlines"></div>
+            <div class="news-toolbar-right">
+              <span class="news-updated" id="newsUpdated">Loading headlines&hellip;</span>
+              <button type="button" id="btnNewsRefresh" class="btn btn-ghost btn-sm">Refresh</button>
+            </div>
+          </section>
+
+          <section class="card ai-brief" id="newsBrief" hidden aria-labelledby="newsBriefHeading">
+            <div class="ai-brief-head">
+              <div>
+                <p class="eyebrow">AI briefing</p>
+                <h2 class="card-title" id="newsBriefHeading">The latest news, summarised</h2>
+              </div>
+              <span class="ai-brief-stamp" id="newsBriefStamp"></span>
+            </div>
+            <p class="ai-brief-overview" id="newsBriefOverview"></p>
+            <div class="ai-brief-actions" id="newsBriefActionsBox" hidden>
+              <h3 class="ai-brief-subhead">Do next</h3>
+              <ul class="ai-brief-actions-list" id="newsBriefActions"></ul>
+            </div>
+            <div class="ai-brief-articles" id="newsBriefArticles"></div>
+            <p class="ai-brief-note">
+              AI-generated from the full text of the newest official articles. It can still miss context, so verify anything important with the linked source.
+            </p>
+          </section>
+
+          <div id="newsStatus" class="news-status" role="status" aria-live="polite">Loading the latest headlines&hellip;</div>
+          <div id="newsList" class="news-list"></div>
+
+          <p class="news-source">
+            Headlines and thumbnails come from <a href="https://pubg.com/en/news" target="_blank" rel="noopener noreferrer">pubg.com/en/news</a>.
+            The feed refreshes itself every 30 minutes through GitHub Actions; each headline opens the official article.
+            The AI briefing is regenerated when the newest headlines change, and only public article text is sent to the model.
+          </p>
+        </section>
+
+        <footer class="site-foot">
+          <span>SUPPLY BAY — unofficial PUBG × IVE planner.</span>
+          <span>Progress is stored on this device. Use Sync to move it.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE BOTTOM NAV ================= -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <button type="button" class="bottom-btn is-active" data-tab="overview">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button type="button" class="bottom-btn" data-tab="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7v6c0 5 4 7.5 9 8 5-.5 9-3 9-8V7l-9-4Z"/><path d="M9 12h6M12 9v6"/></svg>
+      <span>Inventory</span>
+    </button>
+    <button type="button" class="bottom-btn" data-tab="events">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v4M16 3v4M4 10h16"/><path d="m9 15 2 2 4-4"/></svg>
+      <span>Events</span>
+    </button>
+    <button type="button" class="bottom-btn" data-tab="news">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H5z"/><path d="M16 8h3v11a2 2 0 0 1-2 2h-1"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>
+      <span>News</span>
+      <span class="nav-badge" id="newsBadgeBottom" hidden></span>
+    </button>
+  </nav>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- ================= COPY MODAL ================= -->
+  <div id="copyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle" tabindex="-1">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="copyModalTitle">Copy detailed progress snapshot</h2>
+          <p>Paste this into Gemini, ChatGPT, or notes to save or analyze your current plan.</p>
+        </div>
+        <button id="closeCopyModal" type="button" class="icon-btn" aria-label="Close copy dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <textarea id="copyTextArea" class="copy-area" readonly></textarea>
+      <button id="modalCopyBtn" type="button" class="btn btn-primary btn-block">Select &amp; copy</button>
+    </div>
+  </div>
+
+  <!-- ================= SYNC MODAL ================= -->
+  <div id="syncModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" tabindex="-1">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="syncModalTitle">Sync across devices</h2>
+          <p>Keep the same plan on your phone, tablet and desktop.</p>
+        </div>
+        <button id="closeSyncModal" type="button" class="icon-btn" aria-label="Close sync dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <section class="sync-block">
+        <div class="sync-block-head">
+          <h3>Private GitHub Gist auto-sync</h3>
+          <span class="badge" id="gistStatusBadge">Not connected</span>
+        </div>
+        <p>Paste a GitHub token with <strong>Gists (read &amp; write)</strong> permission once per device. It is stored only on this device.</p>
+        <input id="gistTokenInput" type="password" autocomplete="off" placeholder="github_pat_... or ghp_..." class="mono" />
+        <div id="gistIdRow" class="mono hint hidden"></div>
+        <div class="btn-row">
+          <button id="btnGistConnect" type="button" class="btn btn-primary">Save &amp; sync now</button>
+          <button id="btnGistDisconnect" type="button" class="btn btn-ghost hidden">Disconnect</button>
+        </div>
+      </section>
+
+      <details class="disclosure">
+        <summary>
+          <span>
+            <strong>Manual sync link or code</strong>
+            <small>No token needed — send a snapshot to yourself</small>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="sync-manual">
+          <div>
+            <h3>Send from this device</h3>
+            <div class="btn-row">
+              <button id="btnCopySyncLink" type="button" class="btn btn-primary btn-sm">Copy sync link</button>
+              <button id="btnCopySyncCode" type="button" class="btn btn-ghost btn-sm">Copy sync code</button>
+            </div>
+            <input id="syncOutPreview" type="text" readonly class="mono" />
+          </div>
+          <div>
+            <h3>Load on this device</h3>
+            <input id="syncInInput" type="text" placeholder="Paste a sync link or IVE1:... code" class="mono" />
+            <button id="btnLoadSync" type="button" class="btn btn-primary btn-block">Load synced progress</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">This planner needs JavaScript to calculate your pulls.</div>
+  </noscript>
+
+  <script src="./app.js?v=47" defer></script>
+</body>
+</html>

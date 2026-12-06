@@ -1,0 +1,375 @@
+{
+  "updatedAt": "2026-12-05T05:30:21Z",
+  "source": "https://pubg.com/en/news",
+  "items": [
+    {
+      "id": 11481,
+      "title": "Notice on Rewards for the November Collaboration and Additional Drops",
+      "category": "notice",
+      "published": "2026-12-04 15:58:32",
+      "createdAt": "2026-12-04 14:29:26",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "",
+      "url": "https://pubg.com/en/news/11481"
+    },
+    {
+      "id": 11436,
+      "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
+      "category": "notice",
+      "published": "2026-12-02 07:00:00",
+      "createdAt": "2026-11-30 06:45:46",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261130/UFjwf1bG_thumb.jpg",
+      "url": "https://pubg.com/en/news/11436"
+    },
+    {
+      "id": 11421,
+      "title": "Map Service Report - Update 44.2",
+      "category": "notice",
+      "published": "2026-12-01 06:00:00",
+      "createdAt": "2026-11-23 07:32:57",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/RMRyRkwH_thumb.jpg",
+      "url": "https://pubg.com/en/news/11421"
+    },
+    {
+      "id": 11420,
+      "title": "December Store Update 2026",
+      "category": "notice",
+      "published": "2026-12-01 06:00:00",
+      "createdAt": "2026-11-23 07:32:09",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/QHBX6k9y_thumb.jpg",
+      "url": "https://pubg.com/en/news/11420"
+    },
+    {
+      "id": 11419,
+      "title": "Patch Notes - Update 44.2",
+      "category": "patch_notes",
+      "published": "2026-12-01 06:00:00",
+      "createdAt": "2026-11-23 07:31:40",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/5Fcr9wZV_thumb.jpg",
+      "url": "https://pubg.com/en/news/11419"
+    },
+    {
+      "id": 11404,
+      "title": "THE SQUAD feat. IVE",
+      "category": "notice",
+      "published": "2026-12-01 05:00:00",
+      "createdAt": "2026-11-17 01:15:49",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261117/XdsHA7lL_thumb.jpg",
+      "url": "https://pubg.com/en/news/11404"
+    },
+    {
+      "id": 11418,
+      "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)",
+      "category": "notice",
+      "published": "2026-11-25 07:00:00",
+      "createdAt": "2026-11-23 06:55:48",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/vAqUM9KJ_thumb.jpg",
+      "url": "https://pubg.com/en/news/11418"
+    },
+    {
+      "id": 11425,
+      "title": "PUBG Fantasy: PGC 2026",
+      "category": "notice",
+      "published": "2026-11-25 02:00:00",
+      "createdAt": "2026-11-24 02:58:23",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261124/Z0wEYIiP_thumb.jpg",
+      "url": "https://pubg.com/en/news/11425"
+    },
+    {
+      "id": 11414,
+      "title": "PUBG x IVE Collaboration Model Improvements",
+      "category": "notice",
+      "published": "2026-11-20 07:00:00",
+      "createdAt": "2026-11-19 04:20:36",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261119/kSc9zZzj_thumb.jpg",
+      "url": "https://pubg.com/en/news/11414"
+    },
+    {
+      "id": 11401,
+      "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/09~11/15)",
+      "category": "notice",
+      "published": "2026-11-18 07:00:00",
+      "createdAt": "2026-11-16 07:02:22",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261116/gU6v9O2j_thumb.jpg",
+      "url": "https://pubg.com/en/news/11401"
+    },
+    {
+      "id": 11407,
+      "title": "PUBG UNITED 2026 Event Page Now Live",
+      "category": "notice",
+      "published": "2026-11-17 07:00:00",
+      "createdAt": "2026-11-17 05:04:31",
+      "labels": [
+        "esports"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261117/z2nKrdZH_thumb.png",
+      "url": "https://pubg.com/en/news/11407"
+    },
+    {
+      "id": 11346,
+      "title": "[Dev Letter] Anti-Cheat Update - Combating Cheat Distribution and Ban Evasion",
+      "category": "dev_notes",
+      "published": "2026-11-05 06:00:00",
+      "createdAt": "2026-10-27 09:22:00",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261027/j54HW3w4_thumb.jpg",
+      "url": "https://pubg.com/en/news/11346"
+    },
+    {
+      "id": 11338,
+      "title": "Patch Notes - Update 44.1",
+      "category": "patch_notes",
+      "published": "2026-11-03 06:00:00",
+      "createdAt": "2026-10-26 09:24:55",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261026/4fhxvgil_thumb.jpg",
+      "url": "https://pubg.com/en/news/11338"
+    },
+    {
+      "id": 11337,
+      "title": "[Dev Letter] The End of the LMG Meta Rotation and What’s Next",
+      "category": "dev_notes",
+      "published": "2026-11-03 06:00:00",
+      "createdAt": "2026-10-26 09:23:47",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261026/YSRyMn4U_thumb.jpg",
+      "url": "https://pubg.com/en/news/11337"
+    },
+    {
+      "id": 11345,
+      "title": "[Dev Letter] Console Anti-Cheat Update and Future Plans",
+      "category": "dev_notes",
+      "published": "2026-10-29 06:00:00",
+      "createdAt": "2026-10-27 09:17:44",
+      "labels": [
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261027/3pbL0nLW_thumb.jpg",
+      "url": "https://pubg.com/en/news/11345"
+    },
+    {
+      "id": 11136,
+      "title": "Patch Notes - Update 43.2",
+      "category": "patch_notes",
+      "published": "2026-10-13 06:00:00",
+      "createdAt": "2026-09-21 07:18:43",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261012/7pZJbFRA_thumb.jpg",
+      "url": "https://pubg.com/en/news/11136"
+    },
+    {
+      "id": 11057,
+      "title": "Patch Notes - Update 43.1",
+      "category": "patch_notes",
+      "published": "2026-09-09 06:00:00",
+      "createdAt": "2026-09-08 07:19:52",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260908/cmHiWzO2_thumb.jpg",
+      "url": "https://pubg.com/en/news/11057"
+    },
+    {
+      "id": 10885,
+      "title": "Patch Notes - Update 42.3",
+      "category": "patch_notes",
+      "published": "2026-08-11 06:00:00",
+      "createdAt": "2026-08-11 01:03:34",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260811/Ieahy4yG_thumb.jpg",
+      "url": "https://pubg.com/en/news/10885"
+    },
+    {
+      "id": 10878,
+      "title": "[Dev Letter] Adjustment to the Map Selection System(NA, SA, EU, RU, Console)",
+      "category": "dev_notes",
+      "published": "2026-08-11 05:00:00",
+      "createdAt": "2026-08-10 01:42:31",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260810/o7wXe5TU_thumb.png",
+      "url": "https://pubg.com/en/news/10878"
+    },
+    {
+      "id": 10874,
+      "title": "[Dev Letter] A New Era of Gunplay: Meta Rotation",
+      "category": "dev_notes",
+      "published": "2026-08-07 08:04:47",
+      "createdAt": "2026-08-07 08:00:56",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260807/AcKsZRcf_thumb.jpg",
+      "url": "https://pubg.com/en/news/10874"
+    },
+    {
+      "id": 10459,
+      "title": "Patch Notes - Update 42.2",
+      "category": "patch_notes",
+      "published": "2026-07-14 06:00:00",
+      "createdAt": "2026-07-10 06:26:34",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260710/Sy2lDe3u_thumb.jpg",
+      "url": "https://pubg.com/en/news/10459"
+    },
+    {
+      "id": 10385,
+      "title": "[Dev Letter] Console Experience Improvement Roadmap",
+      "category": "dev_notes",
+      "published": "2026-07-08 07:01:00",
+      "createdAt": "2026-07-01 06:40:49",
+      "labels": [
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260708/7JbqAHmy_thumb.jpg",
+      "url": "https://pubg.com/en/news/10385"
+    },
+    {
+      "id": 10338,
+      "title": "[Dev Letter] Anti-Cheat Improvements and Future Direction",
+      "category": "dev_notes",
+      "published": "2026-06-25 08:00:00",
+      "createdAt": "2026-06-24 01:11:54",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260624/rd2Edawv_thumb.jpg",
+      "url": "https://pubg.com/en/news/10338"
+    },
+    {
+      "id": 10179,
+      "title": "Patch Notes - Update 42.1",
+      "category": "patch_notes",
+      "published": "2026-06-16 06:00:00",
+      "createdAt": "2026-05-28 05:24:09",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260610/HqdGFbZG_thumb.jpg",
+      "url": "https://pubg.com/en/news/10179"
+    },
+    {
+      "id": 10280,
+      "title": "[Dev Letter] Blue Zone Revamp",
+      "category": "dev_notes",
+      "published": "2026-06-16 06:00:00",
+      "createdAt": "2026-06-10 12:10:49",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260615/ygo8jiBl_thumb.jpg",
+      "url": "https://pubg.com/en/news/10280"
+    },
+    {
+      "id": 10080,
+      "title": "Patch Notes - Update 41.2",
+      "category": "patch_notes",
+      "published": "2026-05-12 06:00:00",
+      "createdAt": "2026-05-11 12:33:53",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260511/Y8cg7XkH_thumb.jpg",
+      "url": "https://pubg.com/en/news/10080"
+    },
+    {
+      "id": 9950,
+      "title": "[Dev Letter] Map Selection for Random Map Regions",
+      "category": "dev_notes",
+      "published": "2026-04-29 07:05:00",
+      "createdAt": "2026-04-15 01:52:24",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260429/YEyk4Zy7_thumb.jpg",
+      "url": "https://pubg.com/en/news/9950"
+    },
+    {
+      "id": 9935,
+      "title": "[Dev Letter] Anti-Cheat System Improvements",
+      "category": "dev_notes",
+      "published": "2026-04-17 07:00:00",
+      "createdAt": "2026-04-10 07:00:57",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260410/Fjegpq5f_thumb.jpg",
+      "url": "https://pubg.com/en/news/9935"
+    },
+    {
+      "id": 9926,
+      "title": "Patch Notes - Update 41.1",
+      "category": "patch_notes",
+      "published": "2026-04-08 07:05:00",
+      "createdAt": "2026-04-08 07:37:51",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260408/nF3o0Qcy_thumb.jpg",
+      "url": "https://pubg.com/en/news/9926"
+    },
+    {
+      "id": 9809,
+      "title": "Patch Notes - Update 40.2",
+      "category": "patch_notes",
+      "published": "2026-03-10 06:00:00",
+      "createdAt": "2026-03-04 05:24:01",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20260306/meBA6NLd_thumb.jpg",
+      "url": "https://pubg.com/en/news/9809"
+    }
+  ]
+}

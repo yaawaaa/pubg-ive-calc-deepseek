@@ -1,0 +1,24 @@
+{
+  "name": "SUPPLY BAY — PUBG × IVE Pull Planner",
+  "short_name": "SUPPLY BAY",
+  "description": "Track tickets, BP, G-Coin, tokens and milestone rewards across Original IVE and THE SQUAD.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06060a",
+  "theme_color": "#06060a",
+  "icons": [
+    {
+      "src": "./ive-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./ive-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

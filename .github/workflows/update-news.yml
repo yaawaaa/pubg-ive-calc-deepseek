@@ -1,0 +1,51 @@
+name: Update PUBG news
+
+on:
+  schedule:
+    # Every 30 minutes, offset from the top of the hour to reduce scheduling load.
+    # GitHub may still delay scheduled runs during peak times.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pubg-news
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Fetch the latest headlines
+        run: python3 scripts/fetch_news.py
+
+      - name: Generate the AI briefing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 scripts/summarize_news.py
+
+      - name: Commit changes when something changed
+        run: |
+          git add -- news.json
+          if [ -f news-summary.json ]; then
+            git add -- news-summary.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No news changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update PUBG news"
+          git pull --rebase --autostash
+          git push

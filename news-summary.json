@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "generatedAt": "2026-12-05T15:42:27Z",
+  "model": "seed",
+  "source": "https://pubg.com/en/news",
+  "headlineIds": [
+    11481,
+    11436,
+    11421,
+    11420,
+    11419,
+    11404
+  ],
+  "overview": "PUBG has revised the November IVE collaboration compensation: eligible buyers now receive Bonus G-Coin instead of time-limited G-Coin, 10 THE SQUAD Cargo Tickets, and 1,000 G-Coin per owned IVE appearance or imprint up to 12,000. PC rewards begin December 9 and Console rewards begin December 10, with the per-item G-Coin paid from December 22 (PC) and December 30 (Console). Every player can also claim 500 G-Coin by entering the lobby between December 9-16 (PC) or December 10-17 (Console). THE SQUAD feat. IVE is live with 250 G-Coin draws, 10,000 BP tickets capped at 50 per account, Step-Up packs, and events running into January, while Update 44.2 adds the permanent Demolition mode and the December store adds the Festive Fiasco pass and Toymaker's Masterpiece UMP skin.",
+  "actions": [
+    "If you bought IVE Cargo by 00:00 UTC on December 2, expect 1,000 Bonus G-Coin and 10 THE SQUAD Cargo Tickets from December 9 (PC) / December 10 (Console).",
+    "Use IVE Tokens before December 21, 00:00 UTC on PC (December 29 on Console), and IVE Member Set Selection Tickets before December 16 (PC) / December 24 (Console), to qualify for the per-item G-Coin reward.",
+    "Enter the lobby between December 9-16, 02:00 UTC on PC (December 10-17 on Console) to claim the all-player 500 G-Coin drop.",
+    "Buy THE SQUAD Cargo Tickets at 10,000 BP each, up to 50 per account, before January 6, 2027, 00:00 UTC on PC (January 14 on Console).",
+    "Spend THE SQUAD Tokens before January 11, 2027, 00:00 UTC on PC (January 19 on Console); expired Tokens and Tickets are not refunded.",
+    "Check the Step-Up packs (200 / 800 / 1,875 / 3,750 G-Coin for 4 / 8 / 15 / 25 tickets) before the same January 6/14 deadline."
+  ],
+  "articles": [
+    {
+      "id": 11481,
+      "summary": "PUBG changed the November collaboration compensation after player feedback. Reward 1 now gives eligible buyers 1,000 Bonus G-Coin, valid for five years and non-refundable, plus 10 THE SQUAD Cargo Tickets; eligibility is at least one IVE Cargo purchase with tickets or G-Coin by 00:00 UTC on December 2, 2026. PC rewards begin December 9, and Console rewards begin after the 44.2 update on December 10. Reward 2 pays 1,000 G-Coin per eligible IVE appearance or member-set imprint owned at the snapshot time, up to 12,000 G-Coin; the PC snapshot is December 21 and the Console snapshot is December 29, with payouts starting December 22 and December 30. The all-player drop is 500 G-Coin for entering the lobby between December 9-16 (PC) or December 10-17 (Console).",
+      "points": [
+        "Reward 1: 1,000 Bonus G-Coin + 10 THE SQUAD Cargo Tickets for buyers by 00:00 UTC on December 2, 2026.",
+        "Reward 2: 1,000 G-Coin per IVE appearance or imprint, capped at 12,000; PC snapshot December 21, Console December 29.",
+        "Use IVE Tokens by December 21 (PC) / December 29 (Console); use IVE Member Set Selection Tickets by December 16 (PC) / December 24 (Console).",
+        "All players: 500 G-Coin for entering the lobby, December 9-16 (PC) / December 10-17 (Console)."
+      ]
+    },
+    {
+      "id": 11436,
+      "summary": "The weekly bans notice lists permanently banned accounts for November 23-29, 2026, with the first three letters of each nickname masked. It contains no rewards, schedule, or store changes.",
+      "points": [
+        "Investigation period: November 23-29, 2026."
+      ]
+    },
+    {
+      "id": 11421,
+      "summary": "The Update 44.2 map service report covers regional map preference data from September 21 to November 16 and the rotation schedule. Rotations change every Wednesday at 02:00 UTC on PC and every Thursday at 07:00 UTC on Console, starting December 2 and December 10; the report lists the fixed, favored, and other maps for each week through early January. It does not change event rewards, prices, or draw costs.",
+      "points": [
+        "Rotations update Wednesdays at 02:00 UTC (PC) and Thursdays at 07:00 UTC (Console).",
+        "Week 1 starts December 2 (PC) and December 10 (Console); the schedule runs through the week of January 7."
+      ]
+    },
+    {
+      "id": 11420,
+      "summary": "December's store update adds the Festive Fiasco Survivor Pass, the Toymaker's Masterpiece UMP progressive skin and Chroma, and new Scrap Broker items. The pass runs December 2-30 on PC and December 10-January 7, 2027 on Console, and is not sold in Belgium or the Netherlands. The UMP Contraband Crate and Scrap Broker items run December 2-May 11, 2027 on PC and December 10-May 20 on Console, with a 50% discount on the first 10-open crate purchase. The PlayStation Plus bundle and Xbox Game Pass Survivor Pack return December 15-January 13, 2027, and Your Shop reopens December 23-January 20, 2027. The updated IVE collaboration appearances apply automatically to items you already own with the December 2 PC / December 10 Console update.",
+      "points": [
+        "Festive Fiasco pass: December 2-30 (PC) / December 10-January 7, 2027 (Console); unavailable in Belgium and the Netherlands.",
+        "Toymaker's Masterpiece UMP crate: 50% off the first 10-open purchase; runs to May 11, 2027 (PC) / May 20 (Console).",
+        "PS Plus bundle and Xbox Game Pass pack: December 15, 16:00 - January 13, 2027, 00:00 UTC.",
+        "Your Shop returns December 23, 02:00 UTC - January 20, 2027, 00:00 UTC; IVE appearance updates apply automatically."
+      ]
+    },
+    {
+      "id": 11419,
+      "summary": "Update 44.2 goes live December 2 on PC (00:00-08:30 UTC) and December 10 on Console (01:00-09:00 UTC). The headline addition is Demolition, a permanent 5v5 first-person Arcade mode where attackers plant a Blue Zone Reactor and defenders try to disarm it; the first team to win 7 rounds wins, and the launch maps are Hacienda and Paradise. The update also adds the Repeating Crossbow, a Pickaxe execution move, and a new Event Center that consolidates events, the pass, Weapon Vault, news, and patch notes. The Weapon Vault adds a reward track for special weapon skins, while other changes cover beginner training, bots, ranked party RP restrictions, and the removal of certain Workshop crates and keys. The patch notes point to the separate THE SQUAD and Map Service announcements for event and rotation details.",
+      "points": [
+        "Maintenance: PC December 2, 00:00-08:30 UTC; Console December 10, 01:00-09:00 UTC.",
+        "Demolition: permanent 5v5 FPP mode, first to 7 rounds, launch maps Hacienda and Paradise.",
+        "New Repeating Crossbow and a new Pickaxe execution move.",
+        "Event Center consolidates Special Drops, Pass, Weapon Vault, News, and Patch Notes.",
+        "Certain Workshop crates and keys are removed."
+      ]
+    },
+    {
+      "id": 11404,
+      "summary": "THE SQUAD feat. IVE is live with a new Supply Bay cargo. A single draw costs 250 G-Coin or 1 Cargo Ticket and gives 15 THE SQUAD Tokens; 10 draws cost 2,500 G-Coin or 10 tickets and give 150 Tokens. Milestones at 15 and 55 draws grant extra Cargo Tickets, 85 and 230 draws grant Member Set Selection Tickets, 125/180/340 grant the Clip Emote Set, Pan, and Parachute, and 30/150/280 grant Credits. Cargo Tickets can be bought for 10,000 BP each, up to 50 per account. Step-Up packs cost 200 / 800 / 1,875 / 3,750 G-Coin for 4 / 8 / 15 / 25 tickets plus 16 / 32 / 60 / 100 Tokens. The PC sales period ends January 6, 2027, 00:00 UTC (Console January 14), and Tokens expire January 11/19. Events include RENEGADE missions for up to 6 Cargo Tickets (December 2-23 PC / December 10-31 Console), Born to SurvIVE daily missions (December 12-24 PC / December 20-January 1), the Collector outfit mission, and the divewithpubg.com web event through December 16.",
+      "points": [
+        "Draws: 250 G-Coin or 1 ticket per pull; 2,500 G-Coin or 10 tickets for 10; 15 Tokens per pull.",
+        "Milestones: 15/55 draws give Cargo Tickets; 85/230 give Member Set Selection Tickets; 125/180/340 give the emote set, Pan, and Parachute; 30/150/280 give Credits.",
+        "Cargo Tickets: 10,000 BP each, max 50 per account; sales end January 6, 2027 (PC) / January 14 (Console).",
+        "Step-Up: 200 / 800 / 1,875 / 3,750 G-Coin for 4 / 8 / 15 / 25 tickets plus 16 / 32 / 60 / 100 Tokens.",
+        "Token expiry: January 11, 2027 (PC) / January 19 (Console); Cargo Ticket expiry: January 6/14.",
+        "RENEGADE event: December 2-23 (PC) / December 10-31 (Console), up to 6 Cargo Tickets, 60 Contraband Coupons, 90 Polymer, and 6 Supply Loot Caches."
+      ]
+    }
+  ]
+}

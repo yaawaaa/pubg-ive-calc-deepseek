@@ -1,0 +1,53 @@
+name: Website quality checks
+
+on:
+  push:
+    branches:
+      - main
+      - redesign/pro-v2
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python and validate feed scripts
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Python scripts and JSON feeds
+        run: |
+          python3 -m py_compile scripts/fetch_news.py scripts/summarize_news.py
+          python3 -c "import json; n=json.load(open('news.json')); s=json.load(open('news-summary.json')); assert len(n['items'])>0 and 'overview' in s"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start static site and run smoke tests
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/pubg-ive-calc-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          node tests/smoke.mjs
