@@ -802,10 +802,20 @@ function updateAll(markDirty = true) {
   document.getElementById("lbl_openedPulls").textContent = isOrig ? "Original IVE pulls already opened" : "THE SQUAD pulls already opened";
   document.getElementById("lbl_ownedTokens").textContent = isOrig ? "Original IVE tokens owned" : "THE SQUAD tokens owned";
   document.getElementById("lbl_bpBought").textContent = isOrig ? "Original IVE Store BP bought" : "THE SQUAD Store BP bought";
+  ["invTickets", "openedPulls", "ownedTokens", "bpBought", "bpToPlan"].forEach((key) => {
+    const label = document.getElementById(`lbl_${key}`)?.textContent.trim();
+    if (!label) return;
+    const dec = document.querySelector(`[data-dec="${key}"]`);
+    const inc = document.querySelector(`[data-inc="${key}"]`);
+    if (dec) dec.setAttribute("aria-label", `Decrease ${label}`);
+    if (inc) inc.setAttribute("aria-label", `Increase ${label}`);
+  });
 
   document.getElementById("squadOnlyStatsWrap").classList.toggle("hidden", isOrig);
   document.getElementById("origEventsNotice").classList.toggle("hidden", !isOrig);
   document.getElementById("squadEventsWrap").classList.toggle("hidden", isOrig);
+  const eventsToolbar = document.querySelector("#panelEvents .event-toolbar");
+  if (eventsToolbar) eventsToolbar.classList.toggle("hidden", isOrig);
   const planRecommendedBtn = document.getElementById("btnPlanRecommended");
   if (planRecommendedBtn) planRecommendedBtn.classList.toggle("hidden", isOrig);
 
@@ -1114,9 +1124,7 @@ function updateAll(markDirty = true) {
   const gHint = `${fmt(res.gCoinToNextDraw)} G-Coin to a 250 G-Coin draw`;
   document.getElementById("nextBpText").textContent = `${bpHint} • ${gHint}`;
 
-  /* --- mini stats & strip wallet --- */
-  document.getElementById("miniStats").textContent =
-    `${isOrig ? "Original IVE" : "THE SQUAD"}: ${res.totalPulls} / 85 pulls • ${fmt(res.totalTokensAfterTrade)} tokens • ${fmt(res.gCoinRemaining)} G-Coin`;
+  /* --- strip wallet --- */
   const sideBp = document.getElementById("sideBp");
   const sideGcoin = document.getElementById("sideGcoin");
   const sidePulls = document.getElementById("sidePulls");
@@ -1862,7 +1870,7 @@ function applyTheme(theme) {
   const next = theme === "light" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem(THEME_KEY, next); } catch {}
-  const themeColor = next === "light" ? "#eef1f4" : "#0f1116";
+  const themeColor = next === "light" ? "#ffffff" : "#07070a";
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
     meta.setAttribute("content", themeColor);
   });
@@ -1870,6 +1878,7 @@ function applyTheme(theme) {
   if (btn) {
     btn.setAttribute("aria-label", next === "light" ? "Switch to dark theme" : "Switch to light theme");
     btn.title = next === "light" ? "Switch to dark theme" : "Switch to light theme";
+    btn.dataset.tip = next === "light" ? "Dark mode" : "Light mode";
   }
 }
 

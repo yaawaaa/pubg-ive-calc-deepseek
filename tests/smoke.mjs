@@ -58,8 +58,28 @@ try {
 
   // Theme toggle light -> dark and persists on reload.
   assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+  assert.equal(
+    await page.locator(".top-strip").evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(255, 255, 255)",
+    "Light theme must cover the top strip"
+  );
+  assert.equal(
+    await page.locator(".plan-page").evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(251, 252, 253)",
+    "Light theme must cover the fixed plan"
+  );
+  assert.equal(
+    await page.locator(".top-strip").evaluate((el) => getComputedStyle(el, "::after").content),
+    "none",
+    "The strip must not draw a stray brand underline"
+  );
   await page.locator("#themeToggle").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  assert.equal(
+    await page.locator(".top-strip").evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(7, 7, 10)",
+    "Dark theme must cover the top strip"
+  );
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.locator("#themeToggle").click();
@@ -83,6 +103,18 @@ try {
   assert.equal(await page.locator("#row_bpToPlan").isVisible(), true);
   assert.equal(await page.locator("#origSharedHint").count(), 0, "Duplicate Original IVE callout must be gone");
   assert.equal(await page.locator("#squadOnlyStatsWrap").isVisible(), false);
+  assert.equal(
+    await page.locator('[data-inc="invTickets"]').getAttribute("aria-label"),
+    "Increase Original IVE tickets in inventory",
+    "Stepper ARIA must follow the active banner"
+  );
+  await openTab("events");
+  assert.equal(
+    await page.locator("#panelEvents .event-toolbar").isVisible(),
+    false,
+    "Original IVE must hide the THE SQUAD event filters"
+  );
+  await openTab("stats");
   assert.equal(await page.locator('input[type="range"]').count(), 0, "Sliders must be replaced by numeric fields");
   assert.equal(await page.locator("#btnApplyPlan").isVisible(), true);
 

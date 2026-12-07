@@ -38,13 +38,14 @@ private GitHub Gist.
 - **Golden Egg tracker** — 28-day calendar, projected eggs, and redemption cost.
 - **Progress sync** — copy a summary, export/import a share link or `IVE1:` code,
   or connect a private GitHub Gist for automatic cloud sync.
-- **Stage Ledger design** — a split-tone campaign worksheet: a permanent black
-  plan page pinned beside an ice-white working desk, a four-word index
+- **Stage Ledger design** — a split-tone campaign worksheet: a fixed plan page
+  pinned beside an ice-white working desk, a four-word index
   (`Now / Inventory / Events / News`), hard-edged plan rules and square stamps,
-  and soft 4px desk panels with restrained elevation. Reset uses an in-app
-  confirmation instead of a system dialog, and both the light and “Night Ops”
-  dark themes are designed rather than inverted. No sidebar, card stack, or
-  bottom navigation.
+  and soft 4px desk panels with restrained elevation. Light mode themes the whole
+  shell (white strip, ink-on-paper plan, ice desk); “Night Ops” turns the plan
+  and strip near-black. Utility icons carry labeled tooltips and visible focus
+  rings, and reset uses an in-app confirmation instead of a system dialog. No
+  sidebar, card stack, or bottom navigation.
 - **Readable type system** — Archivo for headings, Public Sans for body and UI,
   and IBM Plex Mono for ledger arithmetic only, with a 15px body base and no
   mono text below 10px.
@@ -59,9 +60,9 @@ private GitHub Gist.
 - **Plan page (left, desktop)** — the fixed two-stage plan, totals, assumptions,
   and dated actions. It scrolls independently and never reacts to inputs.
 - **Desk (right, desktop)** — one swappable working surface, centered to a
-  readable measure, with three views: **Now** (scoreboard, milestone rail,
-  banner comparison, details), **Inventory** (what you own and plan to buy), and
-  **Events** (grouped checklist).
+  readable measure, with three views: **Now** (scoreboard, milestone rail, a
+  two-up banner comparison, then the details reference), **Inventory** (what you
+  own and plan to buy), and **Events** (grouped checklist).
 - **News** — a full-height wire sheet over the desk, with filters, the AI
   briefing, and refresh controls.
 - **Mobile** — the plan collapses into a sticky two-line summary with an
