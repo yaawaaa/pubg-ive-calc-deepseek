@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-05T05:30:21Z",
+  "updatedAt": "2026-12-09T20:44:07Z",
   "source": "https://pubg.com/en/news",
   "items": [
+    {
+      "id": 11486,
+      "title": "Watch PGC 2026 Grand Finals and Get Drops!",
+      "category": "notice",
+      "published": "2026-12-09 09:00:00",
+      "createdAt": "2026-12-08 07:33:13",
+      "labels": [
+        "esports"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261208/NW3zqeaQ_thumb.png",
+      "url": "https://pubg.com/en/news/11486"
+    },
+    {
+      "id": 11488,
+      "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/06)",
+      "category": "notice",
+      "published": "2026-12-09 07:00:00",
+      "createdAt": "2026-12-09 04:01:10",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261209/luBdCAhJ_thumb.jpg",
+      "url": "https://pubg.com/en/news/11488"
+    },
     {
       "id": 11481,
       "title": "Notice on Rewards for the November Collaboration and Additional Drops",
@@ -103,28 +125,6 @@
       ],
       "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261119/kSc9zZzj_thumb.jpg",
       "url": "https://pubg.com/en/news/11414"
-    },
-    {
-      "id": 11401,
-      "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/09~11/15)",
-      "category": "notice",
-      "published": "2026-11-18 07:00:00",
-      "createdAt": "2026-11-16 07:02:22",
-      "labels": [],
-      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261116/gU6v9O2j_thumb.jpg",
-      "url": "https://pubg.com/en/news/11401"
-    },
-    {
-      "id": 11407,
-      "title": "PUBG UNITED 2026 Event Page Now Live",
-      "category": "notice",
-      "published": "2026-11-17 07:00:00",
-      "createdAt": "2026-11-17 05:04:31",
-      "labels": [
-        "esports"
-      ],
-      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261117/z2nKrdZH_thumb.png",
-      "url": "https://pubg.com/en/news/11407"
     },
     {
       "id": 11346,
