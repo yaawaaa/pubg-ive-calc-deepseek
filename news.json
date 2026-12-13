@@ -1,7 +1,19 @@
 {
-  "updatedAt": "2026-12-09T20:44:07Z",
+  "updatedAt": "2026-12-13T16:38:45Z",
   "source": "https://pubg.com/en/news",
   "items": [
+    {
+      "id": 11505,
+      "title": "2027 PUBG Esports",
+      "category": "notice",
+      "published": "2026-12-13 08:00:00",
+      "createdAt": "2026-12-13 07:18:52",
+      "labels": [
+        "esports"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261213/0w4JSQFh_thumb.jpg",
+      "url": "https://pubg.com/en/news/11505"
+    },
     {
       "id": 11486,
       "title": "Watch PGC 2026 Grand Finals and Get Drops!",
@@ -112,19 +124,6 @@
       "labels": [],
       "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261124/Z0wEYIiP_thumb.jpg",
       "url": "https://pubg.com/en/news/11425"
-    },
-    {
-      "id": 11414,
-      "title": "PUBG x IVE Collaboration Model Improvements",
-      "category": "notice",
-      "published": "2026-11-20 07:00:00",
-      "createdAt": "2026-11-19 04:20:36",
-      "labels": [
-        "pc",
-        "console"
-      ],
-      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261119/kSc9zZzj_thumb.jpg",
-      "url": "https://pubg.com/en/news/11414"
     },
     {
       "id": 11346,
