@@ -1,7 +1,17 @@
 {
-  "updatedAt": "2026-12-13T16:38:45Z",
+  "updatedAt": "2026-12-16T11:42:12Z",
   "source": "https://pubg.com/en/news",
   "items": [
+    {
+      "id": 11506,
+      "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
+      "category": "notice",
+      "published": "2026-12-16 07:00:00",
+      "createdAt": "2026-12-14 15:13:10",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261214/LCSIqnam_thumb.jpg",
+      "url": "https://pubg.com/en/news/11506"
+    },
     {
       "id": 11505,
       "title": "2027 PUBG Esports",
@@ -114,16 +124,6 @@
       "labels": [],
       "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/vAqUM9KJ_thumb.jpg",
       "url": "https://pubg.com/en/news/11418"
-    },
-    {
-      "id": 11425,
-      "title": "PUBG Fantasy: PGC 2026",
-      "category": "notice",
-      "published": "2026-11-25 02:00:00",
-      "createdAt": "2026-11-24 02:58:23",
-      "labels": [],
-      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261124/Z0wEYIiP_thumb.jpg",
-      "url": "https://pubg.com/en/news/11425"
     },
     {
       "id": 11346,
