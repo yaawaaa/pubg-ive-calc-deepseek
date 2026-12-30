@@ -1,7 +1,17 @@
 {
-  "updatedAt": "2026-12-23T07:49:39Z",
+  "updatedAt": "2026-12-30T08:39:39Z",
   "source": "https://pubg.com/en/news",
   "items": [
+    {
+      "id": 11554,
+      "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/21~12/27)",
+      "category": "notice",
+      "published": "2026-12-30 07:00:00",
+      "createdAt": "2026-12-28 07:08:22",
+      "labels": [],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261228/TvtCZrwY_thumb.jpg",
+      "url": "https://pubg.com/en/news/11554"
+    },
     {
       "id": 11543,
       "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
@@ -100,16 +110,6 @@
       "labels": [],
       "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/RMRyRkwH_thumb.jpg",
       "url": "https://pubg.com/en/news/11421"
-    },
-    {
-      "id": 11420,
-      "title": "December Store Update 2026",
-      "category": "notice",
-      "published": "2026-12-01 06:00:00",
-      "createdAt": "2026-11-23 07:32:09",
-      "labels": [],
-      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/QHBX6k9y_thumb.jpg",
-      "url": "https://pubg.com/en/news/11420"
     },
     {
       "id": 11419,
