@@ -1,7 +1,20 @@
 {
-  "updatedAt": "2026-12-30T08:39:39Z",
+  "updatedAt": "2026-12-31T12:11:42Z",
   "source": "https://pubg.com/en/news",
   "items": [
+    {
+      "id": 11512,
+      "title": "Curtain Call 2026",
+      "category": "notice",
+      "published": "2026-12-31 06:00:00",
+      "createdAt": "2026-12-17 01:41:07",
+      "labels": [
+        "pc",
+        "console"
+      ],
+      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261217/Zc5iut8k_thumb.jpg",
+      "url": "https://pubg.com/en/news/11512"
+    },
     {
       "id": 11554,
       "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/21~12/27)",
@@ -100,16 +113,6 @@
       "labels": [],
       "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261130/UFjwf1bG_thumb.jpg",
       "url": "https://pubg.com/en/news/11436"
-    },
-    {
-      "id": 11421,
-      "title": "Map Service Report - Update 44.2",
-      "category": "notice",
-      "published": "2026-12-01 06:00:00",
-      "createdAt": "2026-11-23 07:32:57",
-      "labels": [],
-      "image": "https://wstatic-prod-boc.krafton.com/common/content/news/20261123/RMRyRkwH_thumb.jpg",
-      "url": "https://pubg.com/en/news/11421"
     },
     {
       "id": 11419,
